@@ -937,6 +937,8 @@ export const UserScalarFieldEnum = {
   aiDraftCallCount: 'aiDraftCallCount',
   aiDraftLastCallAt: 'aiDraftLastCallAt',
   commentLastRequestAt: 'commentLastRequestAt',
+  mailSentOn: 'mailSentOn',
+  mailSentCount: 'mailSentCount',
   autoplayMusic: 'autoplayMusic',
   sessionVersion: 'sessionVersion',
   createdAt: 'createdAt',

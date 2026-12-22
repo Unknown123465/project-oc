@@ -4,9 +4,11 @@ import "server-only";
 import db from "@/prisma/client";
 import {auth} from "@/auth/auth";
 import {NORMAL_PROVIDER} from "@/auth/provider";
-import {createRawToken, formatWaitTime, hashToken, PASSWORD_RESET_TOKEN_MINUTES, PASSWORD_RESET_TOKEN_TYPE} from "@/auth/verificationToken";
+import {createRawToken, formatWaitTime, hashToken, PASSWORD_RESET_TOKEN_TYPE} from "@/auth/verificationToken";
+import {getResendAt, PASSWORD_RESET_TOKEN_MINUTES} from "@/auth/tokenTime";
 import {renderMailTemplate} from "@/mail/template";
 import {sendMail} from "@/mail/mailer";
+import {claimMail, MAIL_LIMIT_MESSAGE, refundMail} from "@/mail/mailLimit";
 import {requestPasswordResetForm} from "./validator";
 
 interface RequestPasswordResetSuccessResult {
@@ -22,7 +24,7 @@ interface RequestPasswordResetFailureResult {
 export type RequestPasswordResetResult = RequestPasswordResetSuccessResult | RequestPasswordResetFailureResult;
 
 /* 이메일과 사용자 이름이 같은 계정에 비밀번호 재설정 링크를 보낸다. 로그인하지 않은 사람이 부르는
-   액션이라, 한 계정에 메일이 몰리지 않도록 링크를 쓸 수 있는 동안에는 다시 보내지 않는다. */
+   액션이라, 한 계정에 메일이 몰리지 않도록 보낸 뒤 5분 동안은 다시 보내지 않는다. */
 export async function requestPasswordReset(data: unknown): Promise<RequestPasswordResetResult> {
 	const check = requestPasswordResetForm.safeParse(data);
 
@@ -88,10 +90,21 @@ export async function requestPasswordReset(data: unknown): Promise<RequestPasswo
 		},
 	});
 
-	if (pending !== null && pending.expires.getTime() > now) {
+	const resendAt: Date | null = pending === null ? null : getResendAt(pending.expires, PASSWORD_RESET_TOKEN_MINUTES);
+
+	if (resendAt !== null && resendAt.getTime() > now) {
 		return {
 			success: false,
-			message: `이미 보낸 인증 메일이 있어요. ${formatWaitTime(pending.expires, now)} 뒤에 다시 요청해 주세요.`,
+			message: `이미 보낸 인증 메일이 있어요. ${formatWaitTime(resendAt, now)} 뒤에 다시 요청해 주세요.`,
+		};
+	}
+
+	const mailClaimedOn: Date | null = await claimMail(user.id);
+
+	if (mailClaimedOn === null) {
+		return {
+			success: false,
+			message: MAIL_LIMIT_MESSAGE,
 		};
 	}
 
@@ -100,7 +113,7 @@ export async function requestPasswordReset(data: unknown): Promise<RequestPasswo
 	const hashedToken: string = hashToken(rawToken);
 
 	try {
-		/* (identifier, type)이 유니크라 만료된 예전 요청이 남아 있으면 그 행을 새 값으로 덮는다. */
+		/* (identifier, type)이 유니크라 예전 요청이 남아 있으면 그 행을 새 값으로 덮는다. 예전 링크는 이때부터 쓸 수 없다. */
 		await db.verificationToken.upsert({
 			where: {
 				identifier_type: {
@@ -121,6 +134,8 @@ export async function requestPasswordReset(data: unknown): Promise<RequestPasswo
 		});
 	} catch (err) {
 		console.error("비밀번호 재설정 토큰 저장 실패", err);
+
+		await refundMail(user.id, mailClaimedOn);
 
 		return {
 			success: false,
@@ -144,6 +159,8 @@ export async function requestPasswordReset(data: unknown): Promise<RequestPasswo
 		};
 	} catch (err) {
 		console.error("비밀번호 재설정 메일 발송 실패", err);
+
+		await refundMail(user.id, mailClaimedOn);
 
 		/* 메일이 안 나갔는데 토큰이 남으면 5분 동안 다시 요청할 수 없게 된다. */
 		await db.verificationToken

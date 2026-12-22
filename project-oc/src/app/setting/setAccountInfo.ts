@@ -5,9 +5,11 @@ import db from "@/prisma/client";
 import {changeEmailForm, changeUserNameForm, SAME_USER_NAME_MESSAGE, setAutoplayMusicForm} from "./validator";
 import {PrismaClientKnownRequestError} from "@prisma/client/runtime/client";
 import {NORMAL_PROVIDER} from "@/auth/auth";
-import {createRawToken, EMAIL_CHANGE_TOKEN_MINUTES, EMAIL_CHANGE_TOKEN_TYPE, hashToken} from "@/auth/verificationToken";
+import {createRawToken, EMAIL_CHANGE_TOKEN_TYPE, formatWaitTime, hashToken} from "@/auth/verificationToken";
+import {EMAIL_CHANGE_TOKEN_MINUTES, getResendAt} from "@/auth/tokenTime";
 import {renderMailTemplate} from "@/mail/template";
 import {sendMail} from "@/mail/mailer";
+import {claimMail, MAIL_LIMIT_MESSAGE, refundMail} from "@/mail/mailLimit";
 import {refresh} from "next/cache";
 
 interface SetAccountInfoSuccessResult<T> {
@@ -258,17 +260,22 @@ export async function requestEmailChange(data: unknown): Promise<SetAccountInfoR
 
 	const now: number = Date.now();
 
-	if (pending !== null && pending.expires.getTime() > now) {
-		const totalSeconds: number = Math.ceil((pending.expires.getTime() - now) / 1000);
+	const resendAt: Date | null = pending === null ? null : getResendAt(pending.expires, EMAIL_CHANGE_TOKEN_MINUTES);
 
-		const waitMinutes: number = Math.floor(totalSeconds / 60);
-		const waitSeconds: number = totalSeconds % 60;
-
-		const waitTimes: string[] = [waitMinutes > 0 ? `${waitMinutes}분` : null, `${waitSeconds}초`].filter((value) => value !== null);
-
+	if (resendAt !== null && resendAt.getTime() > now) {
 		return {
 			success: false,
-			message: `이미 보낸 확인 메일이 있어요. ${waitTimes.join(" ")} 뒤에 다시 요청해 주세요.`,
+			message: `이미 보낸 확인 메일이 있어요. ${formatWaitTime(resendAt, now)} 뒤에 다시 요청해 주세요.`,
+			requireRefresh: false,
+		};
+	}
+
+	const mailClaimedOn: Date | null = await claimMail(userId);
+
+	if (mailClaimedOn === null) {
+		return {
+			success: false,
+			message: MAIL_LIMIT_MESSAGE,
 			requireRefresh: false,
 		};
 	}
@@ -276,7 +283,7 @@ export async function requestEmailChange(data: unknown): Promise<SetAccountInfoR
 	const rawToken: string = createRawToken();
 
 	try {
-		/* (identifier, type)이 유니크라 만료된 예전 요청이 남아 있으면 그 행을 새 값으로 덮는다. */
+		/* (identifier, type)이 유니크라 예전 요청이 남아 있으면 그 행을 새 값으로 덮는다. 예전 링크는 이때부터 쓸 수 없다. */
 		await db.verificationToken.upsert({
 			where: {identifier_type: {identifier: userId, type: EMAIL_CHANGE_TOKEN_TYPE}},
 			create: {
@@ -294,6 +301,8 @@ export async function requestEmailChange(data: unknown): Promise<SetAccountInfoR
 		});
 	} catch (err) {
 		console.error("이메일 변경 토큰 저장 실패", err);
+
+		await refundMail(userId, mailClaimedOn);
 
 		return {
 			success: false,
@@ -315,6 +324,8 @@ export async function requestEmailChange(data: unknown): Promise<SetAccountInfoR
 		await sendMail({to: email, subject: "[프로젝트 OC] 이메일 변경 확인", html});
 	} catch (err) {
 		console.error("이메일 변경 확인 메일 발송 실패", err);
+
+		await refundMail(userId, mailClaimedOn);
 
 		/* 메일이 안 나갔는데 토큰이 남으면 5분 동안 다시 요청할 수 없게 된다. */
 		await db.verificationToken.deleteMany({where: {identifier: userId, type: EMAIL_CHANGE_TOKEN_TYPE}}).catch((deleteErr) => console.error("이메일 변경 토큰 정리 실패", deleteErr));

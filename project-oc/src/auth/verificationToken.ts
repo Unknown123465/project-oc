@@ -19,12 +19,6 @@ export const EMAIL_CHANGE_TOKEN_TYPE = "email-change" as const;
 
 export const PASSWORD_RESET_TOKEN_TYPE = "password-reset" as const;
 
-/** 비밀번호 재설정 링크를 쓸 수 있는 시간(분). 이메일 변경과 같게 두고, 이 시간 안에는 다시 요청할 수 없다. */
-export const PASSWORD_RESET_TOKEN_MINUTES = 5 as const;
-
-/** 이메일 변경 링크를 쓸 수 있는 시간(분). 이 시간 안에는 다시 요청할 수도 없다. */
-export const EMAIL_CHANGE_TOKEN_MINUTES = 5 as const;
-
 /* 32바이트 난수를 base64url로 바꾸면 43자가 된다. 주소창에서 받은 값이 이 모양이 아니면
    해시를 계산하거나 DB를 볼 필요 없이 바로 쓸 수 없는 링크로 본다. */
 const RAW_TOKEN_PATTERN: RegExp = /^[A-Za-z0-9_-]{43}$/;
@@ -135,8 +129,8 @@ export const getPasswordResetRequest = cache(async (rawToken: string): Promise<G
 });
 
 /** 남은 대기 시간을 "3분 20초"처럼 안내 문구에 넣을 모양으로 바꾼다. */
-export function formatWaitTime(expires: Date, now: number): string {
-	const totalSeconds: number = Math.ceil((expires.getTime() - now) / 1000);
+export function formatWaitTime(until: Date, now: number): string {
+	const totalSeconds: number = Math.ceil((until.getTime() - now) / 1000);
 
 	const waitMinutes: number = Math.floor(totalSeconds / 60);
 	const waitSeconds: number = totalSeconds % 60;
