@@ -1,4 +1,5 @@
 import {isUuid} from "@/prisma/uuid";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import z, {type ZodSafeParseResult} from "zod";
 import {myListQueryForm} from "../_components/mylist/validator";
 
@@ -24,7 +25,7 @@ export const LOGIN_QUERY_UUID_IS_NOT_VALID = "돌아갈 프로필 주소가 올�
 /* 서버 액션이 결과 대신 예외를 던졌을 때(네트워크 오류, 예상 못 한 서버 오류) 화면에 띄우는 문구.
    예외의 message는 사용자용이 아니고 프로덕션에서는 Next가 가린 문장으로 바뀌므로 그대로 쓰지 않는다.
    action.ts는 "use server" 파일이라 함수 말고는 export할 수 없어 클라이언트와 같이 쓰는 이 파일에 둔다. */
-export const LOGIN_UNEXPECTED_ERROR_MESSAGE = "로그인 중 문제가 생겼어요. 잠시 후 다시 시도해 주세요." as const;
+export const LOGIN_UNEXPECTED_ERROR_MESSAGE = `로그인 중 문제가 생겼어요. ${RETRY_LATER_MESSAGE}` as const;
 
 const INVALID_LINK_QUERY = "주소가 유효하지 않아요. 다시 시도해 주세요." as const;
 

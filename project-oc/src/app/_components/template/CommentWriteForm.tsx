@@ -7,6 +7,7 @@ import {SubmitButton} from "@/components/ui/button";
 import {COMMENT_MAX_LENGTH, commentForm, type CommentFormType} from "@/app/template/[uuid]/validator";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {writeComment} from "@/app/template/[uuid]/comment";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {useTransition} from "react";
 
 interface CommentWriteFormProps {
@@ -40,16 +41,14 @@ export default function CommentWriteForm({uuid}: CommentWriteFormProps) {
 						setValue("comment", "");
 					});
 				} else {
-					throw new Error(result.message);
+					throw new Error(result.message, {cause: true});
 				}
 			} catch (err) {
-				if (err instanceof Error) {
-					startTransition(() => {
-						setError("root", {
-							message: err.message,
-						});
+				startTransition(() => {
+					setError("root", {
+						message: err instanceof Error && err.cause === true ? err.message : `코멘트 작성에 실패했어요. ${RETRY_LATER_MESSAGE}`,
 					});
-				}
+				});
 			}
 		});
 	};

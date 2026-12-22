@@ -29,12 +29,14 @@ export type AggregateUser = {
 export type UserAvgAggregateOutputType = {
   aiDraftUsedCount: number | null
   aiDraftCallCount: number | null
+  mailSentCount: number | null
   sessionVersion: number | null
 }
 
 export type UserSumAggregateOutputType = {
   aiDraftUsedCount: number | null
   aiDraftCallCount: number | null
+  mailSentCount: number | null
   sessionVersion: number | null
 }
 
@@ -51,6 +53,8 @@ export type UserMinAggregateOutputType = {
   aiDraftCallCount: number | null
   aiDraftLastCallAt: Date | null
   commentLastRequestAt: Date | null
+  mailSentOn: Date | null
+  mailSentCount: number | null
   autoplayMusic: boolean | null
   sessionVersion: number | null
   createdAt: Date | null
@@ -70,6 +74,8 @@ export type UserMaxAggregateOutputType = {
   aiDraftCallCount: number | null
   aiDraftLastCallAt: Date | null
   commentLastRequestAt: Date | null
+  mailSentOn: Date | null
+  mailSentCount: number | null
   autoplayMusic: boolean | null
   sessionVersion: number | null
   createdAt: Date | null
@@ -89,6 +95,8 @@ export type UserCountAggregateOutputType = {
   aiDraftCallCount: number
   aiDraftLastCallAt: number
   commentLastRequestAt: number
+  mailSentOn: number
+  mailSentCount: number
   autoplayMusic: number
   sessionVersion: number
   createdAt: number
@@ -100,12 +108,14 @@ export type UserCountAggregateOutputType = {
 export type UserAvgAggregateInputType = {
   aiDraftUsedCount?: true
   aiDraftCallCount?: true
+  mailSentCount?: true
   sessionVersion?: true
 }
 
 export type UserSumAggregateInputType = {
   aiDraftUsedCount?: true
   aiDraftCallCount?: true
+  mailSentCount?: true
   sessionVersion?: true
 }
 
@@ -122,6 +132,8 @@ export type UserMinAggregateInputType = {
   aiDraftCallCount?: true
   aiDraftLastCallAt?: true
   commentLastRequestAt?: true
+  mailSentOn?: true
+  mailSentCount?: true
   autoplayMusic?: true
   sessionVersion?: true
   createdAt?: true
@@ -141,6 +153,8 @@ export type UserMaxAggregateInputType = {
   aiDraftCallCount?: true
   aiDraftLastCallAt?: true
   commentLastRequestAt?: true
+  mailSentOn?: true
+  mailSentCount?: true
   autoplayMusic?: true
   sessionVersion?: true
   createdAt?: true
@@ -160,6 +174,8 @@ export type UserCountAggregateInputType = {
   aiDraftCallCount?: true
   aiDraftLastCallAt?: true
   commentLastRequestAt?: true
+  mailSentOn?: true
+  mailSentCount?: true
   autoplayMusic?: true
   sessionVersion?: true
   createdAt?: true
@@ -266,6 +282,8 @@ export type UserGroupByOutputType = {
   aiDraftCallCount: number
   aiDraftLastCallAt: Date | null
   commentLastRequestAt: Date | null
+  mailSentOn: Date | null
+  mailSentCount: number
   autoplayMusic: boolean
   sessionVersion: number
   createdAt: Date
@@ -308,6 +326,8 @@ export type UserWhereInput = {
   aiDraftCallCount?: Prisma.IntFilter<"User"> | number
   aiDraftLastCallAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   commentLastRequestAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  mailSentOn?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  mailSentCount?: Prisma.IntFilter<"User"> | number
   autoplayMusic?: Prisma.BoolFilter<"User"> | boolean
   sessionVersion?: Prisma.IntFilter<"User"> | number
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -331,6 +351,8 @@ export type UserOrderByWithRelationInput = {
   aiDraftCallCount?: Prisma.SortOrder
   aiDraftLastCallAt?: Prisma.SortOrderInput | Prisma.SortOrder
   commentLastRequestAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mailSentOn?: Prisma.SortOrderInput | Prisma.SortOrder
+  mailSentCount?: Prisma.SortOrder
   autoplayMusic?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -358,6 +380,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   aiDraftCallCount?: Prisma.IntFilter<"User"> | number
   aiDraftLastCallAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   commentLastRequestAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  mailSentOn?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  mailSentCount?: Prisma.IntFilter<"User"> | number
   autoplayMusic?: Prisma.BoolFilter<"User"> | boolean
   sessionVersion?: Prisma.IntFilter<"User"> | number
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -381,6 +405,8 @@ export type UserOrderByWithAggregationInput = {
   aiDraftCallCount?: Prisma.SortOrder
   aiDraftLastCallAt?: Prisma.SortOrderInput | Prisma.SortOrder
   commentLastRequestAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  mailSentOn?: Prisma.SortOrderInput | Prisma.SortOrder
+  mailSentCount?: Prisma.SortOrder
   autoplayMusic?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -408,6 +434,8 @@ export type UserScalarWhereWithAggregatesInput = {
   aiDraftCallCount?: Prisma.IntWithAggregatesFilter<"User"> | number
   aiDraftLastCallAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   commentLastRequestAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  mailSentOn?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  mailSentCount?: Prisma.IntWithAggregatesFilter<"User"> | number
   autoplayMusic?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   sessionVersion?: Prisma.IntWithAggregatesFilter<"User"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -427,6 +455,8 @@ export type UserCreateInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -450,6 +480,8 @@ export type UserUncheckedCreateInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -473,6 +505,8 @@ export type UserUpdateInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -496,6 +530,8 @@ export type UserUncheckedUpdateInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -519,6 +555,8 @@ export type UserCreateManyInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -538,6 +576,8 @@ export type UserUpdateManyMutationInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -557,6 +597,8 @@ export type UserUncheckedUpdateManyInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,6 +624,8 @@ export type UserCountOrderByAggregateInput = {
   aiDraftCallCount?: Prisma.SortOrder
   aiDraftLastCallAt?: Prisma.SortOrder
   commentLastRequestAt?: Prisma.SortOrder
+  mailSentOn?: Prisma.SortOrder
+  mailSentCount?: Prisma.SortOrder
   autoplayMusic?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -591,6 +635,7 @@ export type UserCountOrderByAggregateInput = {
 export type UserAvgOrderByAggregateInput = {
   aiDraftUsedCount?: Prisma.SortOrder
   aiDraftCallCount?: Prisma.SortOrder
+  mailSentCount?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
 }
 
@@ -607,6 +652,8 @@ export type UserMaxOrderByAggregateInput = {
   aiDraftCallCount?: Prisma.SortOrder
   aiDraftLastCallAt?: Prisma.SortOrder
   commentLastRequestAt?: Prisma.SortOrder
+  mailSentOn?: Prisma.SortOrder
+  mailSentCount?: Prisma.SortOrder
   autoplayMusic?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -626,6 +673,8 @@ export type UserMinOrderByAggregateInput = {
   aiDraftCallCount?: Prisma.SortOrder
   aiDraftLastCallAt?: Prisma.SortOrder
   commentLastRequestAt?: Prisma.SortOrder
+  mailSentOn?: Prisma.SortOrder
+  mailSentCount?: Prisma.SortOrder
   autoplayMusic?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -635,6 +684,7 @@ export type UserMinOrderByAggregateInput = {
 export type UserSumOrderByAggregateInput = {
   aiDraftUsedCount?: Prisma.SortOrder
   aiDraftCallCount?: Prisma.SortOrder
+  mailSentCount?: Prisma.SortOrder
   sessionVersion?: Prisma.SortOrder
 }
 
@@ -747,6 +797,8 @@ export type UserCreateWithoutAccountsInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -769,6 +821,8 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -807,6 +861,8 @@ export type UserUpdateWithoutAccountsInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -829,6 +885,8 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -851,6 +909,8 @@ export type UserCreateWithoutCharactersInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -873,6 +933,8 @@ export type UserUncheckedCreateWithoutCharactersInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -911,6 +973,8 @@ export type UserUpdateWithoutCharactersInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -933,6 +997,8 @@ export type UserUncheckedUpdateWithoutCharactersInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -955,6 +1021,8 @@ export type UserCreateWithoutCharacterLikesInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -977,6 +1045,8 @@ export type UserUncheckedCreateWithoutCharacterLikesInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -1015,6 +1085,8 @@ export type UserUpdateWithoutCharacterLikesInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1037,6 +1109,8 @@ export type UserUncheckedUpdateWithoutCharacterLikesInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1059,6 +1133,8 @@ export type UserCreateWithoutCharacterCommentsInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -1081,6 +1157,8 @@ export type UserUncheckedCreateWithoutCharacterCommentsInput = {
   aiDraftCallCount?: number
   aiDraftLastCallAt?: Date | string | null
   commentLastRequestAt?: Date | string | null
+  mailSentOn?: Date | string | null
+  mailSentCount?: number
   autoplayMusic?: boolean
   sessionVersion?: number
   createdAt?: Date | string
@@ -1119,6 +1197,8 @@ export type UserUpdateWithoutCharacterCommentsInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1141,6 +1221,8 @@ export type UserUncheckedUpdateWithoutCharacterCommentsInput = {
   aiDraftCallCount?: Prisma.IntFieldUpdateOperationsInput | number
   aiDraftLastCallAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   commentLastRequestAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentOn?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  mailSentCount?: Prisma.IntFieldUpdateOperationsInput | number
   autoplayMusic?: Prisma.BoolFieldUpdateOperationsInput | boolean
   sessionVersion?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1221,6 +1303,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   aiDraftCallCount?: boolean
   aiDraftLastCallAt?: boolean
   commentLastRequestAt?: boolean
+  mailSentOn?: boolean
+  mailSentCount?: boolean
   autoplayMusic?: boolean
   sessionVersion?: boolean
   createdAt?: boolean
@@ -1247,13 +1331,15 @@ export type UserSelectScalar = {
   aiDraftCallCount?: boolean
   aiDraftLastCallAt?: boolean
   commentLastRequestAt?: boolean
+  mailSentOn?: boolean
+  mailSentCount?: boolean
   autoplayMusic?: boolean
   sessionVersion?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "emailVerified" | "image" | "password" | "aiDraftUsedOn" | "aiDraftUsedCount" | "aiDraftCallCount" | "aiDraftLastCallAt" | "commentLastRequestAt" | "autoplayMusic" | "sessionVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "username" | "email" | "emailVerified" | "image" | "password" | "aiDraftUsedOn" | "aiDraftUsedCount" | "aiDraftCallCount" | "aiDraftLastCallAt" | "commentLastRequestAt" | "mailSentOn" | "mailSentCount" | "autoplayMusic" | "sessionVersion" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   accounts?: boolean | Prisma.User$accountsArgs<ExtArgs>
   characters?: boolean | Prisma.User$charactersArgs<ExtArgs>
@@ -1283,6 +1369,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     aiDraftCallCount: number
     aiDraftLastCallAt: Date | null
     commentLastRequestAt: Date | null
+    mailSentOn: Date | null
+    mailSentCount: number
     autoplayMusic: boolean
     sessionVersion: number
     createdAt: Date
@@ -1672,6 +1760,8 @@ export interface UserFieldRefs {
   readonly aiDraftCallCount: Prisma.FieldRef<"User", 'Int'>
   readonly aiDraftLastCallAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly commentLastRequestAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly mailSentOn: Prisma.FieldRef<"User", 'DateTime'>
+  readonly mailSentCount: Prisma.FieldRef<"User", 'Int'>
   readonly autoplayMusic: Prisma.FieldRef<"User", 'Boolean'>
   readonly sessionVersion: Prisma.FieldRef<"User", 'Int'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>

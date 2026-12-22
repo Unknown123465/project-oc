@@ -5,7 +5,7 @@ import styles from "../signup/page.module.css";
 import AuthAside from "../_components/auth/AuthAside";
 import ResetPasswordRequestForm from "../_components/resetpw/ResetPasswordRequestForm";
 import {auth} from "@/auth/auth";
-import {PASSWORD_RESET_TOKEN_MINUTES} from "@/auth/verificationToken";
+import {PASSWORD_RESET_TOKEN_MINUTES} from "@/auth/tokenTime";
 
 export default async function ResetPasswordRequestPage() {
 	const authInfo = await auth();

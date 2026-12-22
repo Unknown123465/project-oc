@@ -8,6 +8,7 @@ import {PasswordInput} from "@/components/ui/input";
 import {LinkButton, SubmitButton} from "@/components/ui/button";
 import {describedBy} from "@/components/ui/aria";
 import {changePasswordAction} from "@/app/setting/changepw/action";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {changePasswordForm, type ChangePasswordFormType} from "@/app/setting/validator";
 
 interface ChangePasswordFormProps {
@@ -47,12 +48,18 @@ export default function ChangePasswordForm({userName}: ChangePasswordFormProps) 
 			const result = await changePasswordAction(data);
 
 			if (!result.success && result.path) {
-				setError(result.path, {message: result.message});
+				setError(result.path, {
+					message: result.message,
+				});
 			} else if (!result.success) {
-				setError("root", {message: result.message});
+				setError("root", {
+					message: result.message,
+				});
 			}
 		} catch {
-			setError("root", {message: "바꾸는 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요."});
+			setError("root", {
+				message: `바꾸는 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`,
+			});
 		}
 	};
 

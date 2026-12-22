@@ -4,6 +4,7 @@ import {useState} from "react";
 import styles from "./SettingSection.module.css";
 import {ActionButton} from "@/components/ui/button";
 import {setAutoplayMusic} from "@/app/setting/setAccountInfo";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 
 interface PlaybackSectionProps {
 	autoplayMusic: boolean;
@@ -29,7 +30,7 @@ export default function PlaybackSection({autoplayMusic}: PlaybackSectionProps) {
 				setErrorMessage(result.message);
 			}
 		} catch {
-			setErrorMessage("저장하는 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.");
+			setErrorMessage(`저장하는 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`);
 		} finally {
 			setIsSending(false);
 		}

@@ -9,6 +9,7 @@ import {TextInput} from "@/components/ui/input";
 import {SubmitButton} from "@/components/ui/button";
 import {describedBy} from "@/components/ui/aria";
 import {requestPasswordReset} from "@/app/resetpw/action";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {requestPasswordResetForm, type RequestPasswordResetFormType} from "@/app/resetpw/validator";
 
 interface ResetPasswordRequestFormProps {
@@ -62,7 +63,7 @@ export default function ResetPasswordRequestForm({expiresMinutes}: ResetPassword
 			}
 		} catch {
 			setError("root", {
-				message: "인증 메일을 보내는 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.",
+				message: `인증 메일을 보내는 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`,
 			});
 		}
 	};

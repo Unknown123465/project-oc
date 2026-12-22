@@ -10,6 +10,7 @@ import useConfirm from "@/hooks/useConfirm";
 import type {UseImageDataURL} from "@/hooks/useImageDataURL";
 import {useScrollLock} from "@/hooks/useScrollLock";
 import {setCharacterLike} from "@/app/template/[uuid]/characterLike";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {ActionButton, LinkButton} from "@/components/ui/button";
 import ProfileCardCapture from "./ProfileCardCapture";
 import {CardCharacter, toCharFileName} from "./cardCharacter";
@@ -93,49 +94,60 @@ export default function ProfileCardFooter({uuid, shareable, like, character, ima
 					throw new Error(result.reason);
 				}
 			} catch (err) {
-				if (!(err instanceof Error)) {
-					return;
-				}
+				const reason: string = err instanceof Error ? err.message : "";
 
-				const reason: string = err.message;
+				switch (reason) {
+					case "not-logged-in":
+						setMessage({
+							status: "error",
+							value: "로그인이 풀렸어요. 다시 로그인한 뒤 눌러 주세요.",
+						});
+						break;
 
-				if (reason === "not-logged-in") {
-					setMessage({
-						status: "error",
-						value: "로그인이 풀렸어요. 다시 로그인한 뒤 눌러 주세요.",
-					});
-				} else if (reason === "character-not-found" || reason === "fk-error") {
-					setMessage({
-						status: "error",
-						value: "프로필을 찾을 수 없어요. 삭제됐거나 비공개로 바뀌었을 수 있어요.",
-					});
-				} else if (reason === "attempt-self-like") {
-					setMessage({
-						status: "error",
-						value: "내 프로필에는 좋아요를 누를 수 없어요.",
-					});
-				} else if (reason === "db-error") {
-					setMessage({
-						status: "error",
-						value: `좋아요를 ${liked ? "취소하지" : "보내지"} 못했어요. 잠시 후 다시 눌러 주세요.`,
-					});
-				} else if (reason === "not-a-uuid") {
-					setMessage({
-						status: "error",
-						value: "프로필 주소가 올바르지 않아요. 링크를 다시 확인해 주세요.",
-					});
-				} else if (reason === "attempt-try-twice" || reason === "no-delete-row") {
-					/* 처리는 됐지만 개수를 다시 세지 못한 경우라 화면이 실제 상태와 다를 수 있다. */
-					setMessage({
-						status: "error",
-						value: "좋아요 상태를 확인하지 못했어요. 새로고침해 주세요.",
-					});
-				} else {
-					/* 서버 액션 요청 자체가 실패한 경우(네트워크 끊김 등). 사유 문자열이 아니라 오류 메시지가 들어온다. */
-					setMessage({
-						status: "error",
-						value: `좋아요를 ${liked ? "취소하지" : "보내지"} 못했어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.`,
-					});
+					case "character-not-found":
+					case "fk-error":
+						setMessage({
+							status: "error",
+							value: "프로필을 찾을 수 없어요. 삭제됐거나 비공개로 바뀌었을 수 있어요.",
+						});
+						break;
+
+					case "attempt-self-like":
+						setMessage({
+							status: "error",
+							value: "내 프로필에는 좋아요를 누를 수 없어요.",
+						});
+						break;
+
+					case "db-error":
+						setMessage({
+							status: "error",
+							value: `좋아요를 ${liked ? "취소하지" : "보내지"} 못했어요. 잠시 후 다시 눌러 주세요.`,
+						});
+						break;
+
+					case "not-a-uuid":
+						setMessage({
+							status: "error",
+							value: "프로필 주소가 올바르지 않아요. 링크를 다시 확인해 주세요.",
+						});
+						break;
+
+					case "attempt-try-twice":
+					case "no-delete-row":
+						/* 처리는 됐지만 개수를 다시 세지 못한 경우라 화면이 실제 상태와 다를 수 있다. */
+						setMessage({
+							status: "error",
+							value: "좋아요 상태를 확인하지 못했어요. 새로고침해 주세요.",
+						});
+						break;
+
+					default:
+						/* 서버 액션 요청 자체가 실패한 경우(네트워크 끊김, 429 등). 사유 문자열이 아니라 오류 메시지가 들어온다. */
+						setMessage({
+							status: "error",
+							value: `좋아요를 ${liked ? "취소하지" : "보내지"} 못했어요. ${RETRY_LATER_MESSAGE}`,
+						});
 				}
 			}
 		});
