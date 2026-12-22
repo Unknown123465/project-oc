@@ -533,9 +533,7 @@ export default function CreatePromptModal({open, onClose, remainingToday, curren
 			setValues(formValues.fields);
 			setSelectedKey(formValues.key);
 		} catch (err) {
-			if (err instanceof Error) {
-				setErrorMessage(err.cause === true ? err.message : `초안을 만들지 못했어요. ${RETRY_LATER_MESSAGE}`);
-			}
+			setErrorMessage(err instanceof Error && err.cause === true ? err.message : `초안을 만들지 못했어요. ${RETRY_LATER_MESSAGE}`);
 		} finally {
 			setIsSubmitting(false);
 		}
