@@ -7,8 +7,8 @@ import ShareDialog, {type KakaoShareDetail} from "./ShareDialog";
 import useConfirm from "@/hooks/useConfirm";
 import {ActionButton, LinkButton} from "@/components/ui/button";
 import {deleteCharacter} from "@/app/template/[uuid]/deleteCharacter";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {useRouter, useSearchParams} from "next/navigation";
-import {DELETE_CHARACTER_MESSAGE} from "@/app/template/[uuid]/deleteCharacterMessage";
 import {toEncodeParam} from "@/app/edit/[uuid]/toEncodeParam";
 
 interface ProfileActionsProps {
@@ -75,9 +75,7 @@ export default function ProfileActions({nonce, uuid, charName, charMessage, kaka
 					throw new Error(serverResult.message, {cause: true});
 				}
 			} catch (err) {
-				if (err instanceof Error) {
-					setErrorMessage(err.cause === true ? err.message : DELETE_CHARACTER_MESSAGE.failed);
-				}
+				setErrorMessage(err instanceof Error && err.cause === true ? err.message : `프로필 삭제에 실패했어요. ${RETRY_LATER_MESSAGE}`);
 			}
 		});
 	};

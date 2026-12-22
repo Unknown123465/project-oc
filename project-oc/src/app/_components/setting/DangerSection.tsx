@@ -5,6 +5,7 @@ import styles from "./SettingSection.module.css";
 import {ActionButton} from "@/components/ui/button";
 import usePrompt from "@/hooks/usePrompt";
 import {deleteAccount, deleteAllCharacters} from "@/app/setting/deleteAccount";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 
 interface DangerSectionProps {
 	/** 삭제를 확인할 때 입력해야 하는 값. 비밀번호가 없는 소셜 가입자도 같은 방식으로 확인할 수 있어 사용자 이름을 쓴다. */
@@ -70,7 +71,7 @@ export default function DangerSection({username}: DangerSectionProps) {
 			} catch {
 				startTransition(() => {
 					setMessageIsError(true);
-					setMessage("지우는 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.");
+					setMessage(`지우는 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`);
 				});
 			} finally {
 				startTransition(() => {
@@ -118,7 +119,7 @@ export default function DangerSection({username}: DangerSectionProps) {
 			}
 		} catch {
 			setMessageIsError(true);
-			setMessage("지우는 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.");
+			setMessage(`지우는 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`);
 			setWorkingTarget(null);
 		}
 	};

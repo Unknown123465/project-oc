@@ -9,6 +9,7 @@ import {TextInput} from "@/components/ui/input";
 import {changeUserName} from "@/app/setting/setAccountInfo";
 import {changeUserNameForm, type ChangeUserNameFormType, SAME_USER_NAME_MESSAGE} from "@/app/setting/validator";
 import {USER_NAME_MAX_LENGTH, USER_NAME_MIN_LENGTH} from "@/app/signup/validator";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 
 interface UserNameRowProps {
 	username: string;
@@ -71,7 +72,7 @@ export default function UserNameRow({username, isSocial}: UserNameRowProps) {
 			} catch (err) {
 				startTransition(() => {
 					setError("userName", {
-						message: err instanceof Error && err.cause === true ? err.message : "바꾸는 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.",
+						message: err instanceof Error && err.cause === true ? err.message : `바꾸는 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`,
 					});
 				});
 			}

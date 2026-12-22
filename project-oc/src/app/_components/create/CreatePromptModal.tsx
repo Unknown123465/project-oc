@@ -27,6 +27,7 @@ import {
 import {PromptApplyValue} from "./ImageUploadField";
 import {Textarea} from "@/components/ui/textarea";
 import createPromptAction from "@/app/create/promptAction";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import z from "zod";
 import useConfirm from "@/hooks/useConfirm";
 
@@ -492,11 +493,11 @@ export default function CreatePromptModal({open, onClose, remainingToday, curren
 			/* 버튼도 막아 두지만 여기서 한 번 더 본다 — 화면의 셈은 서버보다 늦을 수 있고,
 			   막힌 버튼은 우회할 수 있다. 실제 차단은 서버 몫이고 이건 헛걸음을 줄이는 쪽이다. */
 			if (isExhausted) {
-				throw new Error(AI_DRAFT_EXHAUSTED_MESSAGE);
+				throw new Error(AI_DRAFT_EXHAUSTED_MESSAGE, {cause: true});
 			} else if (!promptDescription.trim() && imageFile === null) {
-				throw new Error("캐릭터 설명 또는 참고 이미지를 첨부해 주세요.");
+				throw new Error("캐릭터 설명 또는 참고 이미지를 첨부해 주세요.", {cause: true});
 			} else if (isOverLimit) {
-				throw new Error(`캐릭터 설명을 ${PROMPT_DESCRIPTION_MAX_LENGTH}자 이하로 입력해 주세요.`);
+				throw new Error(`캐릭터 설명을 ${PROMPT_DESCRIPTION_MAX_LENGTH}자 이하로 입력해 주세요.`, {cause: true});
 			}
 
 			setErrorMessage(idleMessage);
@@ -510,7 +511,7 @@ export default function CreatePromptModal({open, onClose, remainingToday, curren
 			if (!result.success) {
 				setRemaining((prev) => (typeof result.remainingToday === "number" ? result.remainingToday : prev));
 
-				throw new Error(result.message);
+				throw new Error(result.message, {cause: true});
 			}
 
 			const formValues = toFormValues(result.result);
@@ -533,7 +534,7 @@ export default function CreatePromptModal({open, onClose, remainingToday, curren
 			setSelectedKey(formValues.key);
 		} catch (err) {
 			if (err instanceof Error) {
-				setErrorMessage(err.message);
+				setErrorMessage(err.cause === true ? err.message : `초안을 만들지 못했어요. ${RETRY_LATER_MESSAGE}`);
 			}
 		} finally {
 			setIsSubmitting(false);

@@ -7,6 +7,8 @@ import styles from "./SettingSection.module.css";
 import {ActionButton} from "@/components/ui/button";
 import {TextInput} from "@/components/ui/input";
 import {requestEmailChange} from "@/app/setting/setAccountInfo";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
+import {EMAIL_CHANGE_TOKEN_MINUTES} from "@/auth/tokenTime";
 import {changeEmailForm, type ChangeEmailFormType} from "@/app/setting/validator";
 
 interface EmailRowProps {
@@ -63,7 +65,7 @@ export default function EmailRow({email, socialProviderName}: EmailRowProps) {
 			}
 		} catch {
 			setError("email", {
-				message: "메일을 보내는 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.",
+				message: `메일을 보내는 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`,
 			});
 		}
 	};
@@ -115,7 +117,7 @@ export default function EmailRow({email, socialProviderName}: EmailRowProps) {
 					{emailText}
 
 					<small className={styles.sent_message} aria-live="polite">
-						{sentTo ? `확인 메일을 보냈어요. 5분 안에 ${sentTo} 메일함에서 "이메일 변경" 버튼을 눌러 주세요.\n메일이 안 보이면 스팸메일함도 확인해 주세요.` : null}
+						{sentTo ? `확인 메일을 보냈어요. ${EMAIL_CHANGE_TOKEN_MINUTES}분 안에 ${sentTo} 메일함에서 "이메일 변경" 버튼을 눌러 주세요.\n메일이 안 보이면 스팸메일함도 확인해 주세요.` : null}
 					</small>
 				</dd>
 			)}

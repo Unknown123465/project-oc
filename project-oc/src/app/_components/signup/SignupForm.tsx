@@ -9,6 +9,7 @@ import {PasswordInput, TextInput} from "@/components/ui/input";
 import {SubmitButton} from "@/components/ui/button";
 import {describedBy} from "@/components/ui/aria";
 import {signupAction} from "@/app/signup/action";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {signupForm, type SignupFormType} from "@/app/signup/validator";
 import {useSession} from "next-auth/react";
 import {unstable_rethrow} from "next/navigation";
@@ -75,7 +76,7 @@ export default function SignupForm() {
 					}
 
 					setError("root", {
-						message: "회원가입에 실패했어요. 다시 시도해 주세요.",
+						message: `회원가입에 실패했어요. ${RETRY_LATER_MESSAGE}`,
 					});
 				}
 			});

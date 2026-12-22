@@ -9,6 +9,7 @@ import {PasswordInput} from "@/components/ui/input";
 import {LinkButton, SubmitButton} from "@/components/ui/button";
 import {describedBy} from "@/components/ui/aria";
 import {resetPassword} from "@/app/auth/resetpw/[token]/resetPassword";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {resetPasswordForm, type ResetPasswordFormType} from "@/app/resetpw/validator";
 
 interface ResetPasswordFormProps {
@@ -65,7 +66,7 @@ export default function ResetPasswordForm({token, userName}: ResetPasswordFormPr
 			}
 		} catch {
 			setError("root", {
-				message: "비밀번호 재설정 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.",
+				message: `비밀번호 재설정 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`,
 			});
 		}
 	};

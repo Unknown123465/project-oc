@@ -9,6 +9,7 @@ import type {Control, FieldErrors} from "react-hook-form";
 import {useFormValueLength} from "@/hooks/commetsWatch";
 import {useState, useTransition} from "react";
 import {hideComment} from "@/app/template/[uuid]/comment";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {toCommentTimeFormat} from "./commentTimeFormat";
 
 function genHiddenMessage(messageType: "hidden" | "blinded", isOwner: boolean): string {
@@ -61,14 +62,12 @@ export default function CommentItem({uuid, comment, isOwner, disabled, errors, i
 						setErrorMessage("");
 					});
 				} else {
-					throw new Error(result.message);
+					throw new Error(result.message, {cause: true});
 				}
 			} catch (err) {
-				if (err instanceof Error) {
-					startTransition(() => {
-						setErrorMessage(err.message);
-					});
-				}
+				startTransition(() => {
+					setErrorMessage(err instanceof Error && err.cause === true ? err.message : `코멘트 상태를 바꾸지 못했어요. ${RETRY_LATER_MESSAGE}`);
+				});
 			}
 		});
 	};

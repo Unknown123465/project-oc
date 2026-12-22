@@ -13,7 +13,14 @@ import {useId, useTransition} from "react";
 import {unstable_rethrow, useParams, useSearchParams} from "next/navigation";
 import {createCharAction, editCharAction} from "@/app/create/action";
 import {createUploadURLAction, editUploadURLAction} from "@/app/create/uploadAction";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {IMAGE_UPLOAD_TYPE} from "@/app/create/imageEditor";
+
+/* 업로드 주소를 받는 서버 액션이 예외를 던졌을 때(네트워크 끊김, 429 등) 실패 응답 대신 쓰는 값. */
+const UPLOAD_URL_FAILURE = {
+	success: false,
+	message: `이미지 업로드를 준비하지 못했어요. ${RETRY_LATER_MESSAGE}`,
+} as const;
 
 interface CreateFormProps {
 	control: Control<CreateCharFormInputType>;
@@ -65,7 +72,7 @@ export default function CreateForm({control, register, handleSubmit, setError, s
 		/* 이미지는 서버를 거치지 않고 브라우저에서 R2로 곧장 올린다. 서버 액션 본문
 		   제한(1MB)과 Vercel 요청 본문 제한(4.5MB)에 걸리지 않게 하기 위함이고,
 		   서버 액션에는 업로드 결과 파일 이름만 넘어간다. */
-		const issued = await createUploadURLAction({publicMode: charData.publicMode, size: charImage.size});
+		const issued = await createUploadURLAction({publicMode: charData.publicMode, size: charImage.size}).catch(() => UPLOAD_URL_FAILURE);
 
 		if (!issued.success) {
 			setError("root", {
@@ -111,7 +118,7 @@ export default function CreateForm({control, register, handleSubmit, setError, s
 				unstable_rethrow(err);
 
 				setError("root", {
-					message: "등록하지 못했어요. 잠시 후 다시 시도해 주세요.",
+					message: `등록하지 못했어요. ${RETRY_LATER_MESSAGE}`,
 				});
 			}
 		});
@@ -137,7 +144,7 @@ export default function CreateForm({control, register, handleSubmit, setError, s
 				uuid,
 				publicMode: charData.publicMode,
 				size: charImage.size,
-			});
+			}).catch(() => UPLOAD_URL_FAILURE);
 
 			if (!issued.success) {
 				setError("root", {
@@ -187,7 +194,7 @@ export default function CreateForm({control, register, handleSubmit, setError, s
 				unstable_rethrow(err);
 
 				setError("root", {
-					message: "수정하지 못했어요. 잠시 후 다시 시도해 주세요.",
+					message: `수정하지 못했어요. ${RETRY_LATER_MESSAGE}`,
 				});
 			}
 		});

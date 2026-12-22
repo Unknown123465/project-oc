@@ -8,7 +8,7 @@ import ShareDialog, {type KakaoShareDetail} from "../template/ShareDialog";
 import useConfirm from "@/hooks/useConfirm";
 import {useRouter} from "next/navigation";
 import {deleteCharacter} from "@/app/template/[uuid]/deleteCharacter";
-import {DELETE_CHARACTER_MESSAGE} from "@/app/template/[uuid]/deleteCharacterMessage";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 
 interface TileMenuProps {
 	uuid: string;
@@ -93,9 +93,7 @@ export default function TileMenu({uuid, charName, charMessage, kakaoDetail, imag
 					throw new Error(serverResult.message, {cause: true});
 				}
 			} catch (err) {
-				if (err instanceof Error) {
-					alert(err.cause === true ? err.message : DELETE_CHARACTER_MESSAGE.failed);
-				}
+				alert(err instanceof Error && err.cause === true ? err.message : `프로필 삭제에 실패했어요. ${RETRY_LATER_MESSAGE}`);
 			}
 		});
 	};

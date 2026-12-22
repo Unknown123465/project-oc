@@ -4,6 +4,7 @@ import {useState} from "react";
 import styles from "./EmailConfirmScreen.module.css";
 import {ActionButton, LinkButton} from "@/components/ui/button";
 import {confirmEmailChange} from "@/app/auth/[token]/confirmEmailChange";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 
 interface EmailConfirmScreenProps {
 	token: string;
@@ -32,7 +33,7 @@ export default function EmailConfirmScreen({token, userName, newEmail, loggedIn}
 				setState({status: "failure", message: result.message});
 			}
 		} catch {
-			setState({status: "failure", message: "이메일을 바꾸는 중에 문제가 생겼어요. 잠시 후 다시 시도해 주세요."});
+			setState({status: "failure", message: `이메일을 바꾸는 중에 문제가 생겼어요. ${RETRY_LATER_MESSAGE}`});
 		}
 	};
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import styles from "./Comments.module.css";
 import CommentItem from "./CommentItem";
 import CommentWriteForm from "./CommentWriteForm";
-import {COMMENT_MESSAGE, CommentFromTemplate} from "@/app/template/[uuid]/commentMessage";
+import {CommentFromTemplate} from "@/app/template/[uuid]/commentMessage";
 import {useForm} from "react-hook-form";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {commentForm, CommentFormType} from "@/app/template/[uuid]/validator";
@@ -12,6 +12,7 @@ import {useId, useState, useSyncExternalStore, useTransition} from "react";
 import {deleteComment, editComment} from "@/app/template/[uuid]/comment";
 import useConfirm from "@/hooks/useConfirm";
 import {useSession} from "next-auth/react";
+import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 
 interface CommentsProps {
 	uuid: string;
@@ -106,7 +107,7 @@ export default function Comments({uuid, comments, isOwner, isPrivate, serverNow}
 		startTransition(async () => {
 			try {
 				if (editTarget === null) {
-					throw new Error("수정중인 코멘트가 없어요.");
+					throw new Error("수정중인 코멘트가 없어요.", {cause: true});
 				}
 
 				setIsSending(true);
@@ -118,16 +119,14 @@ export default function Comments({uuid, comments, isOwner, isPrivate, serverNow}
 						setEditTarget(null);
 					});
 				} else {
-					throw new Error(result.message);
+					throw new Error(result.message, {cause: true});
 				}
 			} catch (err) {
-				if (err instanceof Error) {
-					startTransition(() => {
-						setError("root", {
-							message: err.message,
-						});
+				startTransition(() => {
+					setError("root", {
+						message: err instanceof Error && err.cause === true ? err.message : `코멘트 수정에 실패했어요. ${RETRY_LATER_MESSAGE}`,
 					});
-				}
+				});
 			} finally {
 				startTransition(() => {
 					setIsSending(false);
@@ -156,10 +155,10 @@ export default function Comments({uuid, comments, isOwner, isPrivate, serverNow}
 				if (serverResult.success) {
 					promiseResolvers.resolve("");
 				} else {
-					throw new Error(serverResult.message);
+					throw new Error(serverResult.message, {cause: true});
 				}
 			} catch (err) {
-				promiseResolvers.resolve(err instanceof Error ? err.message : COMMENT_MESSAGE.deleteFailed);
+				promiseResolvers.resolve(err instanceof Error && err.cause === true ? err.message : `코멘트 삭제에 실패했어요. ${RETRY_LATER_MESSAGE}`);
 			}
 		});
 
