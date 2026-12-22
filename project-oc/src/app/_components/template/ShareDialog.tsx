@@ -7,7 +7,8 @@ import Script from "next/script";
 
 /** 카카오 메시지를 채울 부가 정보. 페이지에 이미 보이는 값만 담는다. */
 export interface KakaoShareDetail {
-	creator: string;
+	/** 제작자가 이름을 공개하지 않았으면 null이다. */
+	creator: string | null;
 	facts: {label: string; value: string}[];
 	/** 비공개는 공유 자체가 없으니 null은 좋아요 정보가 없을 때뿐이다. */
 	likeCount: number | null;
@@ -217,10 +218,14 @@ export default function ShareDialog({nonce, uuid, characterName, characterMessag
 					webUrl: url,
 				},
 			},
-			itemContent: {
-				profileText: `제작 ${kakaoDetail.creator}`,
-				items: kakaoDetail.facts.slice(0, KAKAO_ITEM_LIMIT).map((fact) => ({item: fact.label, itemOp: fact.value})),
-			},
+			/* 제작자 이름과 항목이 모두 없으면 빈 itemContent가 되므로 통째로 뺀다. */
+			itemContent:
+				kakaoDetail.creator === null && kakaoDetail.facts.length === 0
+					? undefined
+					: {
+							profileText: kakaoDetail.creator === null ? undefined : `제작 ${kakaoDetail.creator}`,
+							items: kakaoDetail.facts.slice(0, KAKAO_ITEM_LIMIT).map((fact) => ({item: fact.label, itemOp: fact.value})),
+						},
 			social:
 				kakaoDetail.likeCount === null
 					? undefined

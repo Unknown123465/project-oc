@@ -24,9 +24,10 @@ interface CreateWorkspaceProps {
 	aiDraftEnabled: boolean;
 	character?: ToEditFormValues;
 	backURL?: string;
+	username: string;
 }
 
-export default function CreateWorkspace({character, aiDraftRemaining, aiDraftEnabled, backURL}: CreateWorkspaceProps) {
+export default function CreateWorkspace({character, aiDraftRemaining, aiDraftEnabled, backURL, username}: CreateWorkspaceProps) {
 	const {
 		control,
 		register,
@@ -54,8 +55,10 @@ export default function CreateWorkspace({character, aiDraftRemaining, aiDraftEna
 			charMbti: character?.charMbti ?? "",
 			charMusic: character?.charMusic ?? "",
 			charColor: character?.charColor ?? "#d3d3d3",
+			charArtist: character?.charArtist ?? "",
 			aiUsed: character?.aiUsed ?? "",
 			publicMode: character?.publicMode ?? "0",
+			creatorVisible: character?.creatorVisible ?? "1",
 		},
 		resolver: zodResolver(character ? editCharForm : createCharForm),
 		mode: "onChange",
@@ -96,6 +99,8 @@ export default function CreateWorkspace({character, aiDraftRemaining, aiDraftEna
 						aiDraftEnabled={aiDraftEnabled}
 						editable={typeof character?.charImage === "string"}
 						backURL={backURL}
+						username={username}
+						prevCharArtist={character?.charArtist}
 					/>
 				) : null}
 

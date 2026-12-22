@@ -13,6 +13,8 @@ import {setCharacterLike} from "@/app/template/[uuid]/characterLike";
 import {RETRY_LATER_MESSAGE} from "@/app/retryMessage";
 import {ActionButton, LinkButton} from "@/components/ui/button";
 import ProfileCardCapture from "./ProfileCardCapture";
+import CardDownloadDialog from "./CardDownloadDialog";
+import {DEFAULT_CARD_DOWNLOAD_OPTION, loadCardDownloadOption, saveCardDownloadOption, type CardDownloadOption} from "./cardDownloadOption";
 import {CardCharacter, toCharFileName} from "./cardCharacter";
 import {toPng} from "html-to-image";
 
@@ -50,7 +52,19 @@ export default function ProfileCardFooter({uuid, shareable, like, character, ima
 		value: "",
 	});
 
+	const [downloadOpen, setDownloadOpen] = useState<boolean>(false);
+	const [downloadOption, setDownloadOption] = useState<CardDownloadOption>(DEFAULT_CARD_DOWNLOAD_OPTION);
+
 	const captureRef = useRef<HTMLDivElement>(null);
+
+	const hasArtist: boolean = character.charArtist !== null;
+	const hasCreator: boolean = character.creator !== null;
+
+	/* 이름을 뺄 수 있는 건 프로필 제작자뿐이다. 체크박스를 누를 때마다 화면 밖 저장용 카드가 바로 바뀌므로
+	   다운로드를 누른 시점에는 고른 대로 그려져 있다. 화면에 보이는 카드는 그대로 둔다. */
+	const captureCharacter: CardCharacter = character.isOwner
+		? {...character, charArtist: downloadOption.artist ? character.charArtist : null, creator: downloadOption.creator ? character.creator : null}
+		: character;
 
 	useScrollLock(scrollLock);
 
@@ -220,6 +234,29 @@ export default function ProfileCardFooter({uuid, shareable, like, character, ima
 		}
 	};
 
+	const optionChange = (name: keyof CardDownloadOption, value: boolean) => {
+		setDownloadOption((prev) => ({...prev, [name]: value}));
+	};
+
+	const downloadStart = () => {
+		/* 고를 이름이 없으면 모달을 띄울 이유가 없어 바로 저장한다. */
+		if (!character.isOwner || (!hasArtist && !hasCreator)) {
+			saveAsPNG();
+
+			return;
+		}
+
+		/* 저장하지 않고 닫은 선택은 남기지 않는다. 열 때마다 마지막으로 다운로드한 선택에서 시작한다. */
+		setDownloadOption(loadCardDownloadOption());
+		setDownloadOpen(true);
+	};
+
+	const downloadWithOption = () => {
+		saveCardDownloadOption(downloadOption);
+		setDownloadOpen(false);
+		saveAsPNG();
+	};
+
 	let likeComponent;
 
 	if (shareable && like !== null && !like.isOwner) {
@@ -280,14 +317,30 @@ export default function ProfileCardFooter({uuid, shareable, like, character, ima
 						전체 프로필
 					</LinkButton>
 
-					<ActionButton styleType="attention" className={styles.ui_button} disabled={isDownloading || imageDataURL.status !== "success"} onClick={saveAsPNG}>
+					<ActionButton
+						styleType="attention"
+						className={styles.ui_button}
+						disabled={isDownloading || imageDataURL.status !== "success"}
+						onClick={downloadStart}
+						ariaHasPopup={character.isOwner && (hasArtist || hasCreator) ? "dialog" : undefined}
+					>
 						<i className="bi bi-download" aria-hidden="true"></i>
 						PNG 저장
 					</ActionButton>
 				</div>
 			</footer>
 
-			{imageDataURL.status === "success" ? <ProfileCardCapture captureRef={captureRef} character={character} imageDataURL={imageDataURL} /> : null}
+			<CardDownloadDialog
+				open={downloadOpen}
+				onClose={() => setDownloadOpen(false)}
+				option={downloadOption}
+				optionChange={optionChange}
+				hasArtist={hasArtist}
+				hasCreator={hasCreator}
+				onDownload={downloadWithOption}
+			/>
+
+			{imageDataURL.status === "success" ? <ProfileCardCapture captureRef={captureRef} character={captureCharacter} imageDataURL={imageDataURL} /> : null}
 		</>
 	);
 }

@@ -8,6 +8,7 @@ import {getCharacterAsRows} from "@/app/template/[uuid]/getCharacter";
 import {toEditFormValues} from "./toEditFormValues";
 import Link from "next/link";
 import {toEncodeParam} from "./toEncodeParam";
+import {getSessionUser} from "@/auth/sessionUser";
 
 /* notFound(), unauthorized()를 던지면 같은 폴더의 not-found.tsx, unauthorized.tsx로 모인다.  */
 export default async function EditPage({params, searchParams}: PageProps<"/edit/[uuid]">) {
@@ -16,7 +17,13 @@ export default async function EditPage({params, searchParams}: PageProps<"/edit/
 
 	const authInfo = await auth();
 
-	if (authInfo === null) {
+	if (authInfo === null || !authInfo.user?.id) {
+		return unauthorized();
+	}
+
+	const session = await getSessionUser(authInfo.user.id);
+
+	if (session === null) {
 		return unauthorized();
 	}
 
@@ -51,7 +58,7 @@ export default async function EditPage({params, searchParams}: PageProps<"/edit/
 				<p className={styles.subtitle}>바꿀 곳만 고치면 돼요. 오른쪽 프로필에 바로 반영돼요.</p>
 			</section>
 
-			<CreateWorkspace character={characterResult} aiDraftRemaining={aiDraftRemaining} aiDraftEnabled={aiDraftEnabled} backURL={backURL} />
+			<CreateWorkspace character={characterResult} aiDraftRemaining={aiDraftRemaining} aiDraftEnabled={aiDraftEnabled} backURL={backURL} username={session.username ?? ""} />
 		</main>
 	);
 }

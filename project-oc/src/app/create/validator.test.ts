@@ -29,8 +29,10 @@ function serverFormFixture(override: Record<string, unknown> = {}) {
 		charMbti: "",
 		charMusic: "",
 		charColor: "#ffc90e",
+		charArtist: "",
 		aiUsed: "0",
 		publicMode: "0",
+		creatorVisible: "1",
 		...override,
 	};
 }
@@ -50,6 +52,7 @@ describe("글자 수 제한", () => {
 		["charHeight", 10],
 		["charBirthplace", 20],
 		["charMbti", 4],
+		["charArtist", 20],
 	] as const)("%s은(는) %i자까지만 받는다", (name, max) => {
 		const schema = field[name];
 
@@ -64,7 +67,7 @@ describe("글자 수 제한", () => {
 
 describe("공백 체크", () => {
 	const requireFieldNameList = ["charName", "charMessage"] as const;
-	const optionalFieldNameList = ["charLike", "charHate", "charPersonality", "charKind", "charAge", "charBirthday", "charHeight", "charBirthplace", "charMbti"] as const;
+	const optionalFieldNameList = ["charLike", "charHate", "charPersonality", "charKind", "charAge", "charBirthday", "charHeight", "charBirthplace", "charMbti", "charArtist"] as const;
 	const fieldNameList = [...requireFieldNameList, ...optionalFieldNameList, "charTmi"] as const;
 
 	describe.each(fieldNameList)("요소 %s 최대 상한 테스트", (name) => {
@@ -390,6 +393,10 @@ describe("필수 입력", () => {
 	   그대로 통과해 DB에 빈 값이 들어간다. */
 	it.each(["charProfileLayout", "charImageFrame", "aiUsed"] as const)("%s의 미선택 상태는 통과하지 않는다", (name) => {
 		expect(field[name].safeParse("").success).toBe(false);
+	});
+
+	it.each(["", "2", 1, undefined])("제작자 이름 공개 여부는 0, 1 문자열이 아니면(%s) 통과하지 않는다", (value) => {
+		expect(field.creatorVisible.safeParse(value).success).toBe(false);
 	});
 
 	it("선택 정보는 비어 있어도 된다", () => {

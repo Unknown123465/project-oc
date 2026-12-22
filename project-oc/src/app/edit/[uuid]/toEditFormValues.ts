@@ -5,6 +5,7 @@ type ProfileLayoutInput = CreateCharFormInputType["charProfileLayout"];
 type ImageFrameInput = CreateCharFormInputType["charImageFrame"];
 type AiUsedInput = CreateCharFormInputType["aiUsed"];
 type PublicModeInput = CreateCharFormInputType["publicMode"];
+type CreatorVisibleInput = CreateCharFormInputType["creatorVisible"];
 
 export interface ToEditFormValues extends Omit<CreateCharFormInputType, "charImage"> {
 	charImage: string;
@@ -14,6 +15,7 @@ const PROFILE_LAYOUTS: readonly ProfileLayoutInput[] = ["h", "v", "s"];
 const IMAGE_FRAMES: readonly ImageFrameInput[] = ["square", "circle"];
 const AI_USED: readonly AiUsedInput[] = ["0", "1"];
 const PUBLIC_MODES: readonly PublicModeInput[] = ["0", "1", "2"];
+const CREATOR_VISIBLES: readonly CreatorVisibleInput[] = ["0", "1"];
 
 /* DB 컬럼은 CHAR, TINYINT라 폼의 선택지 밖 값이 들어 있을 수 있다. as로 단언하면 그 값이
    그대로 폼에 들어가므로 선택지 안에서 찾고, 없으면 "선택하지 않음"("")으로 둬서
@@ -48,7 +50,9 @@ export function toEditFormValues(character: GetCharacterAsRowsResult): ToEditFor
 		charMbti: character.charMbti ?? "",
 		charMusic: character.charMusic ?? "",
 		charColor: character.charColor,
+		charArtist: character.charArtist ?? "",
 		aiUsed: pick(AI_USED, String(character.aiUsed), ""),
 		publicMode: pick(PUBLIC_MODES, String(character.charPublicMode), "2"),
+		creatorVisible: pick(CREATOR_VISIBLES, String(character.creatorVisible), "0"),
 	};
 }

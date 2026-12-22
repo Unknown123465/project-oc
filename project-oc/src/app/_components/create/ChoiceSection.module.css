@@ -4,6 +4,20 @@
 	font-size: 13px;
 }
 
+.help {
+	margin: -6px 0 16px;
+	color: var(--muted);
+	font-size: 13px;
+	line-height: 1.6;
+	word-break: keep-all;
+
+	& a {
+		color: var(--muted);
+		font-weight: 600;
+		text-decoration: underline;
+	}
+}
+
 .choice_list {
 	margin-bottom: 5px;
 	display: flex;
