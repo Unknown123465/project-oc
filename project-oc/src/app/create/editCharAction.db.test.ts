@@ -181,8 +181,10 @@ function genEditInput(uuid: string, overrides: Partial<EditCharServerFormType> =
 		charMbti: "",
 		charMusic: "",
 		charColor: "#d3d3d3",
+		charArtist: "",
 		aiUsed: "0",
 		publicMode: String(PUBLIC_MODE_PUBLIC) as EditCharServerFormType["publicMode"],
+		creatorVisible: "1",
 		...overrides,
 	};
 }
@@ -203,7 +205,9 @@ async function readCharacter(uuid: string) {
 			charKind: true,
 			charTmi: true,
 			charPublicMode: true,
+			charArtist: true,
 			aiUsed: true,
+			creatorVisible: true,
 		},
 	});
 }
@@ -252,7 +256,9 @@ afterEach(async () => {
 			charPersonality: defaults.charPersonality || null,
 			charTmi: [],
 			charPublicMode: parseInt(defaults.publicMode, 10),
+			charArtist: defaults.charArtist || null,
 			aiUsed: parseInt(defaults.aiUsed, 10),
+			creatorVisible: parseInt(defaults.creatorVisible, 10),
 		},
 	});
 
@@ -450,6 +456,41 @@ describe("비어 있는 요소", () => {
 		const selectResult = await readCharacter(uuid);
 
 		expect(selectResult?.charTmi).toStrictEqual(tmiCleanArray);
+	});
+});
+
+describe("그린 이와 제작자 이름 공개 여부", () => {
+	it("그린 이는 앞뒤 공백을 지워 저장해야 한다", async () => {
+		const uuid: string = fixture.realUuid;
+
+		loginAs(fixture.ownerId);
+
+		await expectRedirect(editCharAction(genEditInput(uuid, {charArtist: "  그린 사람  "}), profileURL(uuid)), profileURL(uuid));
+
+		expect((await readCharacter(uuid))?.charArtist).toBe("그린 사람");
+	});
+
+	it("적어 둔 그린 이를 공백으로 바꾸면 null이 되어야 한다", async () => {
+		const uuid: string = fixture.realUuid;
+
+		await db.character.update({where: {charPublicLink: uuidToBin(uuid)}, data: {charArtist: "그린 사람"}});
+
+		loginAs(fixture.ownerId);
+
+		await expectRedirect(editCharAction(genEditInput(uuid, {charArtist: "   "}), profileURL(uuid)), profileURL(uuid));
+
+		expect((await readCharacter(uuid))?.charArtist).toBeNull();
+	});
+
+	it("값을 넣지 않고 만든 행은 비공개(0)이고, 공개로 수정하면 1이 되어야 한다", async () => {
+		const {uuid} = await createCharacter();
+
+		loginAs(fixture.ownerId);
+
+		expect((await readCharacter(uuid))?.creatorVisible).toBe(0);
+
+		await expectRedirect(editCharAction(genEditInput(uuid, {creatorVisible: "1"}), profileURL(uuid)), profileURL(uuid));
+		expect((await readCharacter(uuid))?.creatorVisible).toBe(1);
 	});
 });
 

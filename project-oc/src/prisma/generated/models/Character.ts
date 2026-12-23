@@ -30,12 +30,14 @@ export type CharacterAvgAggregateOutputType = {
   charId: number | null
   charPublicMode: number | null
   aiUsed: number | null
+  creatorVisible: number | null
 }
 
 export type CharacterSumAggregateOutputType = {
   charId: bigint | null
   charPublicMode: number | null
   aiUsed: number | null
+  creatorVisible: number | null
 }
 
 export type CharacterMinAggregateOutputType = {
@@ -56,8 +58,10 @@ export type CharacterMinAggregateOutputType = {
   charBirthday: string | null
   charHeight: string | null
   charPersonality: string | null
+  charArtist: string | null
   charPublicMode: number | null
   aiUsed: number | null
+  creatorVisible: number | null
   charPublicLink: runtime.Bytes | null
   charUploaderId: string | null
   createdAt: Date | null
@@ -82,8 +86,10 @@ export type CharacterMaxAggregateOutputType = {
   charBirthday: string | null
   charHeight: string | null
   charPersonality: string | null
+  charArtist: string | null
   charPublicMode: number | null
   aiUsed: number | null
+  creatorVisible: number | null
   charPublicLink: runtime.Bytes | null
   charUploaderId: string | null
   createdAt: Date | null
@@ -109,8 +115,10 @@ export type CharacterCountAggregateOutputType = {
   charHeight: number
   charPersonality: number
   charTmi: number
+  charArtist: number
   charPublicMode: number
   aiUsed: number
+  creatorVisible: number
   charPublicLink: number
   charUploaderId: number
   createdAt: number
@@ -123,12 +131,14 @@ export type CharacterAvgAggregateInputType = {
   charId?: true
   charPublicMode?: true
   aiUsed?: true
+  creatorVisible?: true
 }
 
 export type CharacterSumAggregateInputType = {
   charId?: true
   charPublicMode?: true
   aiUsed?: true
+  creatorVisible?: true
 }
 
 export type CharacterMinAggregateInputType = {
@@ -149,8 +159,10 @@ export type CharacterMinAggregateInputType = {
   charBirthday?: true
   charHeight?: true
   charPersonality?: true
+  charArtist?: true
   charPublicMode?: true
   aiUsed?: true
+  creatorVisible?: true
   charPublicLink?: true
   charUploaderId?: true
   createdAt?: true
@@ -175,8 +187,10 @@ export type CharacterMaxAggregateInputType = {
   charBirthday?: true
   charHeight?: true
   charPersonality?: true
+  charArtist?: true
   charPublicMode?: true
   aiUsed?: true
+  creatorVisible?: true
   charPublicLink?: true
   charUploaderId?: true
   createdAt?: true
@@ -202,8 +216,10 @@ export type CharacterCountAggregateInputType = {
   charHeight?: true
   charPersonality?: true
   charTmi?: true
+  charArtist?: true
   charPublicMode?: true
   aiUsed?: true
+  creatorVisible?: true
   charPublicLink?: true
   charUploaderId?: true
   createdAt?: true
@@ -316,8 +332,10 @@ export type CharacterGroupByOutputType = {
   charHeight: string | null
   charPersonality: string | null
   charTmi: runtime.JsonValue | null
+  charArtist: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible: number
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt: Date
@@ -366,8 +384,10 @@ export type CharacterWhereInput = {
   charHeight?: Prisma.StringNullableFilter<"Character"> | string | null
   charPersonality?: Prisma.StringNullableFilter<"Character"> | string | null
   charTmi?: Prisma.JsonNullableFilter<"Character">
+  charArtist?: Prisma.StringNullableFilter<"Character"> | string | null
   charPublicMode?: Prisma.IntFilter<"Character"> | number
   aiUsed?: Prisma.IntFilter<"Character"> | number
+  creatorVisible?: Prisma.IntFilter<"Character"> | number
   charPublicLink?: Prisma.BytesFilter<"Character"> | runtime.Bytes
   charUploaderId?: Prisma.StringFilter<"Character"> | string
   createdAt?: Prisma.DateTimeFilter<"Character"> | Date | string
@@ -396,8 +416,10 @@ export type CharacterOrderByWithRelationInput = {
   charHeight?: Prisma.SortOrderInput | Prisma.SortOrder
   charPersonality?: Prisma.SortOrderInput | Prisma.SortOrder
   charTmi?: Prisma.SortOrderInput | Prisma.SortOrder
+  charArtist?: Prisma.SortOrderInput | Prisma.SortOrder
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
+  creatorVisible?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -431,8 +453,10 @@ export type CharacterWhereUniqueInput = Prisma.AtLeast<{
   charHeight?: Prisma.StringNullableFilter<"Character"> | string | null
   charPersonality?: Prisma.StringNullableFilter<"Character"> | string | null
   charTmi?: Prisma.JsonNullableFilter<"Character">
+  charArtist?: Prisma.StringNullableFilter<"Character"> | string | null
   charPublicMode?: Prisma.IntFilter<"Character"> | number
   aiUsed?: Prisma.IntFilter<"Character"> | number
+  creatorVisible?: Prisma.IntFilter<"Character"> | number
   charUploaderId?: Prisma.StringFilter<"Character"> | string
   createdAt?: Prisma.DateTimeFilter<"Character"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"Character"> | Date | string | null
@@ -460,8 +484,10 @@ export type CharacterOrderByWithAggregationInput = {
   charHeight?: Prisma.SortOrderInput | Prisma.SortOrder
   charPersonality?: Prisma.SortOrderInput | Prisma.SortOrder
   charTmi?: Prisma.SortOrderInput | Prisma.SortOrder
+  charArtist?: Prisma.SortOrderInput | Prisma.SortOrder
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
+  creatorVisible?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -495,8 +521,10 @@ export type CharacterScalarWhereWithAggregatesInput = {
   charHeight?: Prisma.StringNullableWithAggregatesFilter<"Character"> | string | null
   charPersonality?: Prisma.StringNullableWithAggregatesFilter<"Character"> | string | null
   charTmi?: Prisma.JsonNullableWithAggregatesFilter<"Character">
+  charArtist?: Prisma.StringNullableWithAggregatesFilter<"Character"> | string | null
   charPublicMode?: Prisma.IntWithAggregatesFilter<"Character"> | number
   aiUsed?: Prisma.IntWithAggregatesFilter<"Character"> | number
+  creatorVisible?: Prisma.IntWithAggregatesFilter<"Character"> | number
   charPublicLink?: Prisma.BytesWithAggregatesFilter<"Character"> | runtime.Bytes
   charUploaderId?: Prisma.StringWithAggregatesFilter<"Character"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Character"> | Date | string
@@ -522,8 +550,10 @@ export type CharacterCreateInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -551,8 +581,10 @@ export type CharacterUncheckedCreateInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -580,8 +612,10 @@ export type CharacterUpdateInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -609,8 +643,10 @@ export type CharacterUncheckedUpdateInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -638,8 +674,10 @@ export type CharacterCreateManyInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -665,8 +703,10 @@ export type CharacterUpdateManyMutationInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -691,8 +731,10 @@ export type CharacterUncheckedUpdateManyInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -734,8 +776,10 @@ export type CharacterCountOrderByAggregateInput = {
   charHeight?: Prisma.SortOrder
   charPersonality?: Prisma.SortOrder
   charTmi?: Prisma.SortOrder
+  charArtist?: Prisma.SortOrder
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
+  creatorVisible?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -746,6 +790,7 @@ export type CharacterAvgOrderByAggregateInput = {
   charId?: Prisma.SortOrder
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
+  creatorVisible?: Prisma.SortOrder
 }
 
 export type CharacterMaxOrderByAggregateInput = {
@@ -766,8 +811,10 @@ export type CharacterMaxOrderByAggregateInput = {
   charBirthday?: Prisma.SortOrder
   charHeight?: Prisma.SortOrder
   charPersonality?: Prisma.SortOrder
+  charArtist?: Prisma.SortOrder
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
+  creatorVisible?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -792,8 +839,10 @@ export type CharacterMinOrderByAggregateInput = {
   charBirthday?: Prisma.SortOrder
   charHeight?: Prisma.SortOrder
   charPersonality?: Prisma.SortOrder
+  charArtist?: Prisma.SortOrder
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
+  creatorVisible?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -804,6 +853,7 @@ export type CharacterSumOrderByAggregateInput = {
   charId?: Prisma.SortOrder
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
+  creatorVisible?: Prisma.SortOrder
 }
 
 export type CharacterScalarRelationFilter = {
@@ -904,8 +954,10 @@ export type CharacterCreateWithoutUserInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -932,8 +984,10 @@ export type CharacterUncheckedCreateWithoutUserInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -989,8 +1043,10 @@ export type CharacterScalarWhereInput = {
   charHeight?: Prisma.StringNullableFilter<"Character"> | string | null
   charPersonality?: Prisma.StringNullableFilter<"Character"> | string | null
   charTmi?: Prisma.JsonNullableFilter<"Character">
+  charArtist?: Prisma.StringNullableFilter<"Character"> | string | null
   charPublicMode?: Prisma.IntFilter<"Character"> | number
   aiUsed?: Prisma.IntFilter<"Character"> | number
+  creatorVisible?: Prisma.IntFilter<"Character"> | number
   charPublicLink?: Prisma.BytesFilter<"Character"> | runtime.Bytes
   charUploaderId?: Prisma.StringFilter<"Character"> | string
   createdAt?: Prisma.DateTimeFilter<"Character"> | Date | string
@@ -1016,8 +1072,10 @@ export type CharacterCreateWithoutCharacterLikesInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1044,8 +1102,10 @@ export type CharacterUncheckedCreateWithoutCharacterLikesInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -1088,8 +1148,10 @@ export type CharacterUpdateWithoutCharacterLikesInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1116,8 +1178,10 @@ export type CharacterUncheckedUpdateWithoutCharacterLikesInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1144,8 +1208,10 @@ export type CharacterCreateWithoutCharacterCommentsInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1172,8 +1238,10 @@ export type CharacterUncheckedCreateWithoutCharacterCommentsInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -1216,8 +1284,10 @@ export type CharacterUpdateWithoutCharacterCommentsInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1244,8 +1314,10 @@ export type CharacterUncheckedUpdateWithoutCharacterCommentsInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1272,8 +1344,10 @@ export type CharacterCreateManyUserInput = {
   charHeight?: string | null
   charPersonality?: string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
   charPublicMode: number
   aiUsed: number
+  creatorVisible?: number
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1298,8 +1372,10 @@ export type CharacterUpdateWithoutUserInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1326,8 +1402,10 @@ export type CharacterUncheckedUpdateWithoutUserInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1354,8 +1432,10 @@ export type CharacterUncheckedUpdateManyWithoutUserInput = {
   charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1420,8 +1500,10 @@ export type CharacterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   charHeight?: boolean
   charPersonality?: boolean
   charTmi?: boolean
+  charArtist?: boolean
   charPublicMode?: boolean
   aiUsed?: boolean
+  creatorVisible?: boolean
   charPublicLink?: boolean
   charUploaderId?: boolean
   createdAt?: boolean
@@ -1453,15 +1535,17 @@ export type CharacterSelectScalar = {
   charHeight?: boolean
   charPersonality?: boolean
   charTmi?: boolean
+  charArtist?: boolean
   charPublicMode?: boolean
   aiUsed?: boolean
+  creatorVisible?: boolean
   charPublicLink?: boolean
   charUploaderId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CharacterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"charId" | "charName" | "charImage" | "charProfileLayout" | "charImageFrame" | "charMessage" | "charKind" | "charColor" | "charMusic" | "charLike" | "charHate" | "charMbti" | "charBirthplace" | "charAge" | "charBirthday" | "charHeight" | "charPersonality" | "charTmi" | "charPublicMode" | "aiUsed" | "charPublicLink" | "charUploaderId" | "createdAt" | "updatedAt", ExtArgs["result"]["character"]>
+export type CharacterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"charId" | "charName" | "charImage" | "charProfileLayout" | "charImageFrame" | "charMessage" | "charKind" | "charColor" | "charMusic" | "charLike" | "charHate" | "charMbti" | "charBirthplace" | "charAge" | "charBirthday" | "charHeight" | "charPersonality" | "charTmi" | "charArtist" | "charPublicMode" | "aiUsed" | "creatorVisible" | "charPublicLink" | "charUploaderId" | "createdAt" | "updatedAt", ExtArgs["result"]["character"]>
 export type CharacterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   characterLikes?: boolean | Prisma.Character$characterLikesArgs<ExtArgs>
@@ -1495,8 +1579,13 @@ export type $CharacterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     charHeight: string | null
     charPersonality: string | null
     charTmi: runtime.JsonValue | null
+    charArtist: string | null
     charPublicMode: number
     aiUsed: number
+    /**
+     * 프로필 제작자 이름 공개 여부(1 공개, 0 비공개). 이 컬럼이 생기기 전에 만든 프로필은 묻지 않고 공개하지 않도록 기본값을 0으로 둔다.
+     */
+    creatorVisible: number
     charPublicLink: runtime.Bytes
     charUploaderId: string
     createdAt: Date
@@ -1891,8 +1980,10 @@ export interface CharacterFieldRefs {
   readonly charHeight: Prisma.FieldRef<"Character", 'String'>
   readonly charPersonality: Prisma.FieldRef<"Character", 'String'>
   readonly charTmi: Prisma.FieldRef<"Character", 'Json'>
+  readonly charArtist: Prisma.FieldRef<"Character", 'String'>
   readonly charPublicMode: Prisma.FieldRef<"Character", 'Int'>
   readonly aiUsed: Prisma.FieldRef<"Character", 'Int'>
+  readonly creatorVisible: Prisma.FieldRef<"Character", 'Int'>
   readonly charPublicLink: Prisma.FieldRef<"Character", 'Bytes'>
   readonly charUploaderId: Prisma.FieldRef<"Character", 'String'>
   readonly createdAt: Prisma.FieldRef<"Character", 'DateTime'>

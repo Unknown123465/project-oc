@@ -15,6 +15,7 @@ export const getSessionUser = cache(async (userId: string) => {
 		select: {
 			sessionVersion: true,
 			autoplayMusic: true,
+			username: true,
 		},
 	});
 });

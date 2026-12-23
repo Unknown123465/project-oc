@@ -200,6 +200,27 @@
 		}
 	}
 
+	/* 이름 둘이 모두 길어도 오른쪽 사이트 이름을 덮지 않게 자리를 비워 두고, 넘치면 말줄임표로 줄인다 */
+	& .credit {
+		position: absolute;
+		right: 140px;
+		bottom: 11px;
+		left: 34px;
+		display: flex;
+		gap: 14px;
+
+		& p {
+			min-width: 0;
+			margin: 0;
+			overflow: hidden;
+			color: var(--card-sub);
+			font-size: 11px;
+			font-weight: 600;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+
 	& .brand {
 		position: absolute;
 		right: 34px;

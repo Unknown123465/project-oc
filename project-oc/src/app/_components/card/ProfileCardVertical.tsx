@@ -5,6 +5,7 @@ import CardAiNotice from "./CardAiNotice";
 import CardFacts from "./CardFacts";
 import CardBlocks from "./CardBlocks";
 import CardTmi from "./CardTmi";
+import CardCredit from "./CardCredit";
 import {cardColorStyle, type ProfileCardLayoutProps} from "./cardCharacter";
 
 /** 세로형: 이미지 왼쪽, 나머지 요소는 오른쪽 한 열 */
@@ -25,6 +26,8 @@ export default function ProfileCardVertical({character, imageDataURL}: ProfileCa
 
 					<CardTmi character={character} />
 				</div>
+
+				<CardCredit character={character} />
 
 				<p className={styles.brand}>프로젝트 OC</p>
 			</div>

@@ -163,8 +163,10 @@ export const CharacterScalarFieldEnum = {
   charHeight: 'charHeight',
   charPersonality: 'charPersonality',
   charTmi: 'charTmi',
+  charArtist: 'charArtist',
   charPublicMode: 'charPublicMode',
   aiUsed: 'aiUsed',
+  creatorVisible: 'creatorVisible',
   charPublicLink: 'charPublicLink',
   charUploaderId: 'charUploaderId',
   createdAt: 'createdAt',
@@ -311,6 +313,7 @@ export const CharacterOrderByRelevanceFieldEnum = {
   charBirthday: 'charBirthday',
   charHeight: 'charHeight',
   charPersonality: 'charPersonality',
+  charArtist: 'charArtist',
   charUploaderId: 'charUploaderId'
 } as const
 

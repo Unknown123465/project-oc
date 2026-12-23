@@ -38,7 +38,7 @@ const fixture = {
 
 const fixtureUuids = (): string[] => [fixture.publicPlain, fixture.publicPercent, fixture.publicUnderscore, fixture.link, fixture.private];
 
-async function createCharacter(uuid: string, charName: string, publicMode: number): Promise<bigint> {
+async function createCharacter(uuid: string, charName: string, publicMode: number, creatorVisible?: number): Promise<bigint> {
 	const character = await db.character.create({
 		data: {
 			charName,
@@ -49,6 +49,7 @@ async function createCharacter(uuid: string, charName: string, publicMode: numbe
 			charMessage: "둘러보기 테스트",
 			charPublicMode: publicMode,
 			aiUsed: 0,
+			creatorVisible,
 			charPublicLink: uuidToBin(uuid),
 			charUploaderId: fixture.ownerId,
 		},
@@ -87,7 +88,7 @@ beforeAll(async () => {
 
 	/* createdAt이 초 단위라 같은 초에 들어갈 수 있다. 그때는 charId(만든 순서)로 정렬되므로 순서는 그대로다. */
 	const plainId: bigint = await createCharacter(fixture.publicPlain, `${TOKEN}`, PUBLIC_MODE_PUBLIC);
-	const percentId: bigint = await createCharacter(fixture.publicPercent, `${TOKEN}%`, PUBLIC_MODE_PUBLIC);
+	const percentId: bigint = await createCharacter(fixture.publicPercent, `${TOKEN}%`, PUBLIC_MODE_PUBLIC, 1);
 	await createCharacter(fixture.publicUnderscore, `${TOKEN}_`, PUBLIC_MODE_PUBLIC);
 	await createCharacter(fixture.link, `${TOKEN}%_`, PUBLIC_MODE_LINK);
 	await createCharacter(fixture.private, `${TOKEN}%_`, PUBLIC_MODE_PRIVATE);
@@ -145,6 +146,30 @@ describe("getBrowseCharacters", () => {
 		const result = await getBrowseCharacters({page: "1", keyword: `${TOKEN}없는이름`});
 
 		expect(result.success && result.result.characters).toEqual([]);
+	});
+});
+
+describe("제작자 이름 공개 여부", () => {
+	/* percent만 공개로 만들었다. plain은 값을 넣지 않아 컬럼 기본값(비공개)이다. */
+	const expected = () => [
+		[fixture.publicPercent, "browse-test-owner"],
+		[fixture.publicPlain, null],
+	];
+
+	it("둘러보기의 카카오톡 공유 정보에는 공개로 정한 프로필에만 이름이 있어야 한다", async () => {
+		const result = await getBrowseCharacters({page: "1", keyword: TOKEN, sort: "latest"});
+		const creators = new Map(result.success ? result.result.characters.map(({uuid, kakaoDetail}) => [uuid, kakaoDetail.creator]) : []);
+
+		expect(expected().map(([uuid]) => [uuid, creators.get(uuid!)])).toEqual(expected());
+	});
+
+	it("내 프로필 목록의 카카오톡 공유 정보에도 공개로 정한 프로필에만 이름이 있어야 한다", async () => {
+		mocks.auth.mockResolvedValue({user: {id: fixture.ownerId}});
+
+		const result = await getCharactersAsMyList({page: "1", keyword: TOKEN, sort: "latest"});
+		const creators = new Map(result.success ? result.result.characters.map(({uuid, kakaoDetail}) => [uuid, kakaoDetail.creator]) : []);
+
+		expect(expected().map(([uuid]) => [uuid, creators.get(uuid!)])).toEqual(expected());
 	});
 });
 

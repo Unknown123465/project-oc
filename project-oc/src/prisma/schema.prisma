@@ -163,8 +163,11 @@ model Character {
   charHeight        String? @db.VarChar(10)
   charPersonality   String? @db.VarChar(100)
   charTmi           Json?
+  charArtist        String? @db.VarChar(20)
   charPublicMode    Int     @db.TinyInt
   aiUsed            Int     @db.TinyInt
+  /// 프로필 제작자 이름 공개 여부(1 공개, 0 비공개). 이 컬럼이 생기기 전에 만든 프로필은 묻지 않고 공개하지 않도록 기본값을 0으로 둔다.
+  creatorVisible    Int     @default(0) @db.UnsignedTinyInt
   charPublicLink    Bytes   @unique(map: "idx_public_link") @db.Binary(16)
   charUploaderId    String  @db.VarChar(191)
   user              User    @relation(fields: [charUploaderId], references: [id])

@@ -91,7 +91,7 @@
 	--input-disabled: light-dark(#6f7068, #b8b7ad);
 	--muted: light-dark(#6f7068, #b8b7ad);
 
-	--card-back: white;
+	--card-back: light-dark(white, #23231f);
 
 	--card-dark-1: light-dark(#fffef9, #23231f);
 	--card-dark-2: light-dark(#f0f0ea, #2c2c27);

@@ -24,6 +24,7 @@ export const CHAR_MAX_LENGTH = {
 	charBirthplace: 20,
 	charMbti: 4,
 	charMusic: 255,
+	charArtist: 20,
 } as const;
 /* ReDoS 방지용 모든 문자열 형식 최대 상한 */
 export const ALL_CHAR_MAX_LENGTH = 1000;
@@ -34,6 +35,8 @@ export const CHAR_TMI_MAX_LINE_LENGTH = 30;
 
 /** 입력한 문자열 좌우에 일반, 특수 공백, ZWJ, 변형 선택자(좌측 한정)를 잘라 공백으로만 제출하는 걸 막는다. */
 export const blankRegex: RegExp = /^[\u200b-\u200d\u2060\u115f-\u1160\u3164\uffa0\ufe0f\s]+|[\u200b-\u200d\u2060\u115f-\u1160\u3164\uffa0\s]+$/g;
+
+export const onlyBlankRegex: RegExp = /[\u200b-\u200d\u2060\u115f-\u1160\u3164\uffa0\ufe0f\s]/g;
 
 function genStringSchema(name: "default" | "tmi") {
 	/* 공백을 수만 자 넣어서 ReDoS를 일으키는 걸 방지하기 위해 transform 전 max로 상한을 잡는다. 이때, 상한은 모든 요소 중 가장 상한이 높은 것을 기준으로 잡아 여유롭게 1000자로 지정했다. */
@@ -118,8 +121,10 @@ export const createCharForm = z.object({
 		.string()
 		.length(7, "퍼스널 컬러를 입력해 주세요.")
 		.regex(/^#[0-9a-f]{6}$/i, "퍼스널 컬러가 올바르지 않아요. HEX로 입력해 주세요."),
+	charArtist: genStringSchema("default").pipe(z.string().max(CHAR_MAX_LENGTH.charArtist, `그린 이를 ${CHAR_MAX_LENGTH.charArtist}자 이하로 입력해 주세요.`)),
 	aiUsed: z.enum(["", "0", "1"], "AI 사용 여부를 선택해 주세요.").refine((data) => data === "0" || data === "1", "AI 사용 여부를 선택해 주세요."),
 	publicMode: z.enum(["0", "1", "2"], "공개 여부를 선택해 주세요."),
+	creatorVisible: z.enum(["0", "1"], "프로필 제작자 이름 공개 여부를 선택해 주세요."),
 });
 
 export type CreateCharFormType = z.infer<typeof createCharForm>;

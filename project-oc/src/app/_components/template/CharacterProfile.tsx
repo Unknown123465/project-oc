@@ -34,6 +34,9 @@ export interface TemplateCharacter {
 	charTmi: string[];
 	charMusic: {href: string; embedSrc: string; height: IframeHeight} | null;
 	aiUsed: boolean;
+	charArtist: string | null;
+	/** 프로필 제작자 이름. 제작자가 공개하지 않았으면 null이다. */
+	creator: string | null;
 	isOwner: boolean;
 }
 

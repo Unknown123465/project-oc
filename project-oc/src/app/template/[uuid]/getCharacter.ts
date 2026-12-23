@@ -35,7 +35,6 @@ export interface CharacterView extends TemplateCharacter {
 	 *  판단하는 데 쓴다. 서명 주소를 og:image에 넣으면 크롤러가 나중에 다시 가져갈 때는
 	 *  이미 만료돼 있고, 비공개 이미지가 SNS 쪽 캐시에 남는다. */
 	imagePublic: boolean;
-	creator: string;
 	charPublicMode: number;
 }
 
@@ -79,6 +78,12 @@ function toImageFrame(raw: string): ImageFrame {
 	return IMAGE_FRAME.find((frame) => frame === raw) ?? DEFAULT_IMAGE_FRAME;
 }
 
+/* 제작자가 이름을 공개하지 않은 프로필이면 null이다. 화면에서 숨기기만 하면 이름이 브라우저로는 내려가므로
+   서버에서 값 자체를 뺀다. */
+function toCreator(creatorVisible: number, user: {username: string | null; name: string | null}): string | null {
+	return creatorVisible === 1 ? user.username || user.name || "알 수 없음" : null;
+}
+
 async function toMyList(data: Awaited<ReturnType<typeof getCharactersMyListRow>>["rows"][number]): Promise<MyListItem> {
 	return {
 		uuid: data.charPublicLink,
@@ -91,7 +96,7 @@ async function toMyList(data: Awaited<ReturnType<typeof getCharactersMyListRow>>
 		commentCount: data._count.characterComments,
 		charMessage: data.charMessage,
 		kakaoDetail: {
-			creator: data.user.username || data.user.name || "알 수 없음",
+			creator: toCreator(data.creatorVisible, data.user),
 			facts: toProfileFacts(data).map(({label, value}) => ({label, value})),
 			likeCount: data._count.characterLikes,
 		},
@@ -148,7 +153,9 @@ function cachedCharacterRow(uuid: string) {
 					charPersonality: true,
 					charTmi: true,
 					charMusic: true,
+					charArtist: true,
 					aiUsed: true,
+					creatorVisible: true,
 					charPublicMode: true,
 					charUploaderId: true,
 					user: {
@@ -225,6 +232,7 @@ async function getCharactersMyListRow(userId: string, {keyword, sort, public_mod
 				charHeight: true,
 				charMbti: true,
 				charBirthplace: true,
+				creatorVisible: true,
 				user: {
 					select: {
 						username: true,
@@ -321,7 +329,8 @@ export const getCharacter = cache(async (uuid: string): Promise<GetCharacterResu
 			charMusic: toMusicView(character.charMusic, autoplayMusic),
 			aiUsed: character.aiUsed === 1,
 			imagePublic,
-			creator: character.user.username || character.user.name || "알 수 없음",
+			charArtist: character.charArtist,
+			creator: toCreator(character.creatorVisible, character.user),
 			charPublicMode: character.charPublicMode,
 			isOwner: character.charUploaderId === authInfo?.user?.id,
 		},
@@ -379,7 +388,9 @@ export const getCharacterAsRows = cache(async (uuid: string): Promise<GetCharact
 			charMbti: character.charMbti,
 			charMusic: character.charMusic,
 			charColor: character.charColor,
+			charArtist: character.charArtist,
 			aiUsed: character.aiUsed,
+			creatorVisible: character.creatorVisible,
 			charPublicMode: character.charPublicMode,
 		},
 	};
@@ -578,6 +589,7 @@ export const getBrowseCharacters = cache(async (queryData: Record<string, string
 				charHeight: true,
 				charMbti: true,
 				charBirthplace: true,
+				creatorVisible: true,
 				user: {
 					select: {
 						username: true,
@@ -626,7 +638,7 @@ export const getBrowseCharacters = cache(async (queryData: Record<string, string
 			commentCount: row._count.characterComments,
 			charMessage: row.charMessage,
 			kakaoDetail: {
-				creator: row.user.username || row.user.name || "알 수 없음",
+				creator: toCreator(row.creatorVisible, row.user),
 				facts: toProfileFacts(row).map(({label, value}) => ({label, value})),
 				likeCount: row._count.characterLikes,
 			},
