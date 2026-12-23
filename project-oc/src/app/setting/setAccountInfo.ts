@@ -10,7 +10,9 @@ import {EMAIL_CHANGE_TOKEN_MINUTES, getResendAt} from "@/auth/tokenTime";
 import {renderMailTemplate} from "@/mail/template";
 import {sendMail} from "@/mail/mailer";
 import {claimMail, MAIL_LIMIT_MESSAGE, refundMail} from "@/mail/mailLimit";
-import {refresh} from "next/cache";
+import {refresh, updateTag} from "next/cache";
+import {characterTag} from "../template/[uuid]/getCharacter";
+import {binToUuid} from "@/prisma/uuid";
 
 interface SetAccountInfoSuccessResult<T> {
 	success: true;
@@ -110,8 +112,13 @@ export async function changeUserName(data: unknown): Promise<SetAccountInfoResul
 	const userId: string = authInfo.user.id;
 
 	const owner = await db.user.findUnique({
-		where: {username: userName},
-		select: {id: true, username: true},
+		where: {
+			username: userName,
+		},
+		select: {
+			id: true,
+			username: true,
+		},
 	});
 
 	/* 화면에서 먼저 막지만 액션은 직접 부를 수 있어 여기서도 확인한다.
@@ -134,6 +141,16 @@ export async function changeUserName(data: unknown): Promise<SetAccountInfoResul
 	}
 
 	try {
+		const characterList = await db.character.findMany({
+			where: {
+				charUploaderId: userId,
+				creatorVisible: 1,
+			},
+			select: {
+				charPublicLink: true,
+			},
+		});
+
 		const updateResult = await db.user.update({
 			data: {
 				username: userName,
@@ -147,6 +164,12 @@ export async function changeUserName(data: unknown): Promise<SetAccountInfoResul
 		});
 
 		refresh();
+
+		for (const {charPublicLink} of characterList) {
+			const uuid: string = binToUuid(charPublicLink);
+
+			updateTag(characterTag(uuid));
+		}
 
 		return {
 			success: true,
