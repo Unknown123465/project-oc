@@ -206,11 +206,32 @@ export default function ShareDialog({nonce, uuid, characterName, characterMessag
 
 		const url: string = genURL(uuid);
 
-		window.Kakao.Share.sendDefault({
+		let itemContent: KakaoItemContentObject | undefined;
+
+		if (kakaoDetail.creator !== null || kakaoDetail.facts.length > 0) {
+			itemContent = {
+				profileText: `제작 ${kakaoDetail.creator}`,
+				items: kakaoDetail.facts.slice(0, KAKAO_ITEM_LIMIT).map((fact) => ({item: fact.label, itemOp: fact.value})),
+			};
+		}
+
+		if (itemContent && kakaoDetail.creator === null) {
+			delete itemContent?.profileText;
+		}
+
+		let social: KakaoSocialObject | undefined;
+
+		if (kakaoDetail.likeCount !== null) {
+			social = {
+				likeCount: kakaoDetail.likeCount,
+			};
+		}
+
+		const sendData: KakaoDefaultFeedSettings = {
 			objectType: "feed",
 			content: {
 				/* 카카오 메시지는 맨 아래에 앱 이름이 따로 붙어 사이트 이름을 제목에 넣지 않는다. */
-				title: `${characterName}의 프로필`,
+				title: `${characterName} 프로필`,
 				description: characterMessage,
 				imageUrl: isPublic ? imageSrc : `${location.origin}/share-fallback.png`,
 				link: {
@@ -218,20 +239,6 @@ export default function ShareDialog({nonce, uuid, characterName, characterMessag
 					webUrl: url,
 				},
 			},
-			/* 제작자 이름과 항목이 모두 없으면 빈 itemContent가 되므로 통째로 뺀다. */
-			itemContent:
-				kakaoDetail.creator === null && kakaoDetail.facts.length === 0
-					? undefined
-					: {
-							profileText: kakaoDetail.creator === null ? undefined : `제작 ${kakaoDetail.creator}`,
-							items: kakaoDetail.facts.slice(0, KAKAO_ITEM_LIMIT).map((fact) => ({item: fact.label, itemOp: fact.value})),
-						},
-			social:
-				kakaoDetail.likeCount === null
-					? undefined
-					: {
-							likeCount: kakaoDetail.likeCount,
-						},
 			buttons: [
 				{
 					title: "프로필 보기",
@@ -242,7 +249,17 @@ export default function ShareDialog({nonce, uuid, characterName, characterMessag
 				},
 			],
 			installTalk: true,
-		});
+		};
+
+		if (itemContent) {
+			sendData.itemContent = itemContent;
+		}
+
+		if (social) {
+			sendData.social = social;
+		}
+
+		window.Kakao.Share.sendDefault(sendData);
 	};
 
 	const webShareStart = async () => {
