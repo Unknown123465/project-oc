@@ -403,7 +403,9 @@ export const ModelName = {
   VerificationToken: 'VerificationToken',
   Character: 'Character',
   CharacterLike: 'CharacterLike',
-  CharacterComment: 'CharacterComment'
+  CharacterComment: 'CharacterComment',
+  QuizGame: 'QuizGame',
+  QuizAnalysis: 'QuizAnalysis'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -419,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "account" | "aiHistory" | "verificationToken" | "character" | "characterLike" | "characterComment"
+    modelProps: "user" | "account" | "aiHistory" | "verificationToken" | "character" | "characterLike" | "characterComment" | "quizGame" | "quizAnalysis"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -885,6 +887,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    QuizGame: {
+      payload: Prisma.$QuizGamePayload<ExtArgs>
+      fields: Prisma.QuizGameFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuizGameFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuizGameFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload>
+        }
+        findFirst: {
+          args: Prisma.QuizGameFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuizGameFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload>
+        }
+        findMany: {
+          args: Prisma.QuizGameFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload>[]
+        }
+        create: {
+          args: Prisma.QuizGameCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload>
+        }
+        createMany: {
+          args: Prisma.QuizGameCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.QuizGameDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload>
+        }
+        update: {
+          args: Prisma.QuizGameUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload>
+        }
+        deleteMany: {
+          args: Prisma.QuizGameDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuizGameUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.QuizGameUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizGamePayload>
+        }
+        aggregate: {
+          args: Prisma.QuizGameAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuizGame>
+        }
+        groupBy: {
+          args: Prisma.QuizGameGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuizGameGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuizGameCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuizGameCountAggregateOutputType> | number
+        }
+      }
+    }
+    QuizAnalysis: {
+      payload: Prisma.$QuizAnalysisPayload<ExtArgs>
+      fields: Prisma.QuizAnalysisFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.QuizAnalysisFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.QuizAnalysisFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload>
+        }
+        findFirst: {
+          args: Prisma.QuizAnalysisFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.QuizAnalysisFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload>
+        }
+        findMany: {
+          args: Prisma.QuizAnalysisFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload>[]
+        }
+        create: {
+          args: Prisma.QuizAnalysisCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload>
+        }
+        createMany: {
+          args: Prisma.QuizAnalysisCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.QuizAnalysisDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload>
+        }
+        update: {
+          args: Prisma.QuizAnalysisUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload>
+        }
+        deleteMany: {
+          args: Prisma.QuizAnalysisDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.QuizAnalysisUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.QuizAnalysisUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$QuizAnalysisPayload>
+        }
+        aggregate: {
+          args: Prisma.QuizAnalysisAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateQuizAnalysis>
+        }
+        groupBy: {
+          args: Prisma.QuizAnalysisGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuizAnalysisGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.QuizAnalysisCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.QuizAnalysisCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1054,6 +1188,35 @@ export const CharacterCommentScalarFieldEnum = {
 export type CharacterCommentScalarFieldEnum = (typeof CharacterCommentScalarFieldEnum)[keyof typeof CharacterCommentScalarFieldEnum]
 
 
+export const QuizGameScalarFieldEnum = {
+  gameId: 'gameId',
+  publicId: 'publicId',
+  charPublicLink: 'charPublicLink',
+  mode: 'mode',
+  status: 'status',
+  questionLimit: 'questionLimit',
+  answerLimit: 'answerLimit',
+  questionCount: 'questionCount',
+  answerCount: 'answerCount',
+  retryUsed: 'retryUsed',
+  candidates: 'candidates',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizGameScalarFieldEnum = (typeof QuizGameScalarFieldEnum)[keyof typeof QuizGameScalarFieldEnum]
+
+
+export const QuizAnalysisScalarFieldEnum = {
+  charPublicLink: 'charPublicLink',
+  appearance: 'appearance',
+  blockedCount: 'blockedCount',
+  charUpdatedAt: 'charUpdatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizAnalysisScalarFieldEnum = (typeof QuizAnalysisScalarFieldEnum)[keyof typeof QuizAnalysisScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1181,6 +1344,21 @@ export const CharacterCommentOrderByRelevanceFieldEnum = {
 } as const
 
 export type CharacterCommentOrderByRelevanceFieldEnum = (typeof CharacterCommentOrderByRelevanceFieldEnum)[keyof typeof CharacterCommentOrderByRelevanceFieldEnum]
+
+
+export const QuizGameOrderByRelevanceFieldEnum = {
+  mode: 'mode',
+  status: 'status'
+} as const
+
+export type QuizGameOrderByRelevanceFieldEnum = (typeof QuizGameOrderByRelevanceFieldEnum)[keyof typeof QuizGameOrderByRelevanceFieldEnum]
+
+
+export const QuizAnalysisOrderByRelevanceFieldEnum = {
+  appearance: 'appearance'
+} as const
+
+export type QuizAnalysisOrderByRelevanceFieldEnum = (typeof QuizAnalysisOrderByRelevanceFieldEnum)[keyof typeof QuizAnalysisOrderByRelevanceFieldEnum]
 
 
 
@@ -1409,6 +1587,8 @@ export type GlobalOmitConfig = {
   character?: Prisma.CharacterOmit
   characterLike?: Prisma.CharacterLikeOmit
   characterComment?: Prisma.CharacterCommentOmit
+  quizGame?: Prisma.QuizGameOmit
+  quizAnalysis?: Prisma.QuizAnalysisOmit
 }
 
 /* Types for Logging */

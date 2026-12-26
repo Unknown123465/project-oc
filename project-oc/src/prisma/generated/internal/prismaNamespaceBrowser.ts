@@ -57,7 +57,9 @@ export const ModelName = {
   VerificationToken: 'VerificationToken',
   Character: 'Character',
   CharacterLike: 'CharacterLike',
-  CharacterComment: 'CharacterComment'
+  CharacterComment: 'CharacterComment',
+  QuizGame: 'QuizGame',
+  QuizAnalysis: 'QuizAnalysis'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -206,6 +208,35 @@ export const CharacterCommentScalarFieldEnum = {
 export type CharacterCommentScalarFieldEnum = (typeof CharacterCommentScalarFieldEnum)[keyof typeof CharacterCommentScalarFieldEnum]
 
 
+export const QuizGameScalarFieldEnum = {
+  gameId: 'gameId',
+  publicId: 'publicId',
+  charPublicLink: 'charPublicLink',
+  mode: 'mode',
+  status: 'status',
+  questionLimit: 'questionLimit',
+  answerLimit: 'answerLimit',
+  questionCount: 'questionCount',
+  answerCount: 'answerCount',
+  retryUsed: 'retryUsed',
+  candidates: 'candidates',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizGameScalarFieldEnum = (typeof QuizGameScalarFieldEnum)[keyof typeof QuizGameScalarFieldEnum]
+
+
+export const QuizAnalysisScalarFieldEnum = {
+  charPublicLink: 'charPublicLink',
+  appearance: 'appearance',
+  blockedCount: 'blockedCount',
+  charUpdatedAt: 'charUpdatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type QuizAnalysisScalarFieldEnum = (typeof QuizAnalysisScalarFieldEnum)[keyof typeof QuizAnalysisScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -333,4 +364,19 @@ export const CharacterCommentOrderByRelevanceFieldEnum = {
 } as const
 
 export type CharacterCommentOrderByRelevanceFieldEnum = (typeof CharacterCommentOrderByRelevanceFieldEnum)[keyof typeof CharacterCommentOrderByRelevanceFieldEnum]
+
+
+export const QuizGameOrderByRelevanceFieldEnum = {
+  mode: 'mode',
+  status: 'status'
+} as const
+
+export type QuizGameOrderByRelevanceFieldEnum = (typeof QuizGameOrderByRelevanceFieldEnum)[keyof typeof QuizGameOrderByRelevanceFieldEnum]
+
+
+export const QuizAnalysisOrderByRelevanceFieldEnum = {
+  appearance: 'appearance'
+} as const
+
+export type QuizAnalysisOrderByRelevanceFieldEnum = (typeof QuizAnalysisOrderByRelevanceFieldEnum)[keyof typeof QuizAnalysisOrderByRelevanceFieldEnum]
 

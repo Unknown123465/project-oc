@@ -395,6 +395,8 @@ export type CharacterWhereInput = {
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   characterLikes?: Prisma.CharacterLikeListRelationFilter
   characterComments?: Prisma.CharacterCommentListRelationFilter
+  quizGames?: Prisma.QuizGameListRelationFilter
+  quizAnalysis?: Prisma.XOR<Prisma.QuizAnalysisNullableScalarRelationFilter, Prisma.QuizAnalysisWhereInput> | null
 }
 
 export type CharacterOrderByWithRelationInput = {
@@ -427,6 +429,8 @@ export type CharacterOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   characterLikes?: Prisma.CharacterLikeOrderByRelationAggregateInput
   characterComments?: Prisma.CharacterCommentOrderByRelationAggregateInput
+  quizGames?: Prisma.QuizGameOrderByRelationAggregateInput
+  quizAnalysis?: Prisma.QuizAnalysisOrderByWithRelationInput
   _relevance?: Prisma.CharacterOrderByRelevanceInput
 }
 
@@ -463,6 +467,8 @@ export type CharacterWhereUniqueInput = Prisma.AtLeast<{
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   characterLikes?: Prisma.CharacterLikeListRelationFilter
   characterComments?: Prisma.CharacterCommentListRelationFilter
+  quizGames?: Prisma.QuizGameListRelationFilter
+  quizAnalysis?: Prisma.XOR<Prisma.QuizAnalysisNullableScalarRelationFilter, Prisma.QuizAnalysisWhereInput> | null
 }, "charId" | "charPublicLink">
 
 export type CharacterOrderByWithAggregationInput = {
@@ -560,6 +566,8 @@ export type CharacterCreateInput = {
   user: Prisma.UserCreateNestedOneWithoutCharactersInput
   characterLikes?: Prisma.CharacterLikeCreateNestedManyWithoutCharacterInput
   characterComments?: Prisma.CharacterCommentCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisCreateNestedOneWithoutCharacterInput
 }
 
 export type CharacterUncheckedCreateInput = {
@@ -591,6 +599,8 @@ export type CharacterUncheckedCreateInput = {
   updatedAt?: Date | string | null
   characterLikes?: Prisma.CharacterLikeUncheckedCreateNestedManyWithoutCharacterInput
   characterComments?: Prisma.CharacterCommentUncheckedCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameUncheckedCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedCreateNestedOneWithoutCharacterInput
 }
 
 export type CharacterUpdateInput = {
@@ -622,6 +632,8 @@ export type CharacterUpdateInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutCharactersNestedInput
   characterLikes?: Prisma.CharacterLikeUpdateManyWithoutCharacterNestedInput
   characterComments?: Prisma.CharacterCommentUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUpdateOneWithoutCharacterNestedInput
 }
 
 export type CharacterUncheckedUpdateInput = {
@@ -653,6 +665,8 @@ export type CharacterUncheckedUpdateInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   characterLikes?: Prisma.CharacterLikeUncheckedUpdateManyWithoutCharacterNestedInput
   characterComments?: Prisma.CharacterCommentUncheckedUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUncheckedUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedUpdateOneWithoutCharacterNestedInput
 }
 
 export type CharacterCreateManyInput = {
@@ -935,6 +949,34 @@ export type CharacterUpdateOneRequiredWithoutCharacterCommentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CharacterUpdateToOneWithWhereWithoutCharacterCommentsInput, Prisma.CharacterUpdateWithoutCharacterCommentsInput>, Prisma.CharacterUncheckedUpdateWithoutCharacterCommentsInput>
 }
 
+export type CharacterCreateNestedOneWithoutQuizGamesInput = {
+  create?: Prisma.XOR<Prisma.CharacterCreateWithoutQuizGamesInput, Prisma.CharacterUncheckedCreateWithoutQuizGamesInput>
+  connectOrCreate?: Prisma.CharacterCreateOrConnectWithoutQuizGamesInput
+  connect?: Prisma.CharacterWhereUniqueInput
+}
+
+export type CharacterUpdateOneRequiredWithoutQuizGamesNestedInput = {
+  create?: Prisma.XOR<Prisma.CharacterCreateWithoutQuizGamesInput, Prisma.CharacterUncheckedCreateWithoutQuizGamesInput>
+  connectOrCreate?: Prisma.CharacterCreateOrConnectWithoutQuizGamesInput
+  upsert?: Prisma.CharacterUpsertWithoutQuizGamesInput
+  connect?: Prisma.CharacterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CharacterUpdateToOneWithWhereWithoutQuizGamesInput, Prisma.CharacterUpdateWithoutQuizGamesInput>, Prisma.CharacterUncheckedUpdateWithoutQuizGamesInput>
+}
+
+export type CharacterCreateNestedOneWithoutQuizAnalysisInput = {
+  create?: Prisma.XOR<Prisma.CharacterCreateWithoutQuizAnalysisInput, Prisma.CharacterUncheckedCreateWithoutQuizAnalysisInput>
+  connectOrCreate?: Prisma.CharacterCreateOrConnectWithoutQuizAnalysisInput
+  connect?: Prisma.CharacterWhereUniqueInput
+}
+
+export type CharacterUpdateOneRequiredWithoutQuizAnalysisNestedInput = {
+  create?: Prisma.XOR<Prisma.CharacterCreateWithoutQuizAnalysisInput, Prisma.CharacterUncheckedCreateWithoutQuizAnalysisInput>
+  connectOrCreate?: Prisma.CharacterCreateOrConnectWithoutQuizAnalysisInput
+  upsert?: Prisma.CharacterUpsertWithoutQuizAnalysisInput
+  connect?: Prisma.CharacterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CharacterUpdateToOneWithWhereWithoutQuizAnalysisInput, Prisma.CharacterUpdateWithoutQuizAnalysisInput>, Prisma.CharacterUncheckedUpdateWithoutQuizAnalysisInput>
+}
+
 export type CharacterCreateWithoutUserInput = {
   charId?: bigint | number
   charName: string
@@ -963,6 +1005,8 @@ export type CharacterCreateWithoutUserInput = {
   updatedAt?: Date | string | null
   characterLikes?: Prisma.CharacterLikeCreateNestedManyWithoutCharacterInput
   characterComments?: Prisma.CharacterCommentCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisCreateNestedOneWithoutCharacterInput
 }
 
 export type CharacterUncheckedCreateWithoutUserInput = {
@@ -993,6 +1037,8 @@ export type CharacterUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string | null
   characterLikes?: Prisma.CharacterLikeUncheckedCreateNestedManyWithoutCharacterInput
   characterComments?: Prisma.CharacterCommentUncheckedCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameUncheckedCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedCreateNestedOneWithoutCharacterInput
 }
 
 export type CharacterCreateOrConnectWithoutUserInput = {
@@ -1081,6 +1127,8 @@ export type CharacterCreateWithoutCharacterLikesInput = {
   updatedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutCharactersInput
   characterComments?: Prisma.CharacterCommentCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisCreateNestedOneWithoutCharacterInput
 }
 
 export type CharacterUncheckedCreateWithoutCharacterLikesInput = {
@@ -1111,6 +1159,8 @@ export type CharacterUncheckedCreateWithoutCharacterLikesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   characterComments?: Prisma.CharacterCommentUncheckedCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameUncheckedCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedCreateNestedOneWithoutCharacterInput
 }
 
 export type CharacterCreateOrConnectWithoutCharacterLikesInput = {
@@ -1157,6 +1207,8 @@ export type CharacterUpdateWithoutCharacterLikesInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutCharactersNestedInput
   characterComments?: Prisma.CharacterCommentUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUpdateOneWithoutCharacterNestedInput
 }
 
 export type CharacterUncheckedUpdateWithoutCharacterLikesInput = {
@@ -1187,6 +1239,8 @@ export type CharacterUncheckedUpdateWithoutCharacterLikesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   characterComments?: Prisma.CharacterCommentUncheckedUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUncheckedUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedUpdateOneWithoutCharacterNestedInput
 }
 
 export type CharacterCreateWithoutCharacterCommentsInput = {
@@ -1217,6 +1271,8 @@ export type CharacterCreateWithoutCharacterCommentsInput = {
   updatedAt?: Date | string | null
   user: Prisma.UserCreateNestedOneWithoutCharactersInput
   characterLikes?: Prisma.CharacterLikeCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisCreateNestedOneWithoutCharacterInput
 }
 
 export type CharacterUncheckedCreateWithoutCharacterCommentsInput = {
@@ -1247,6 +1303,8 @@ export type CharacterUncheckedCreateWithoutCharacterCommentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string | null
   characterLikes?: Prisma.CharacterLikeUncheckedCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameUncheckedCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedCreateNestedOneWithoutCharacterInput
 }
 
 export type CharacterCreateOrConnectWithoutCharacterCommentsInput = {
@@ -1293,6 +1351,8 @@ export type CharacterUpdateWithoutCharacterCommentsInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutCharactersNestedInput
   characterLikes?: Prisma.CharacterLikeUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUpdateOneWithoutCharacterNestedInput
 }
 
 export type CharacterUncheckedUpdateWithoutCharacterCommentsInput = {
@@ -1323,6 +1383,296 @@ export type CharacterUncheckedUpdateWithoutCharacterCommentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   characterLikes?: Prisma.CharacterLikeUncheckedUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUncheckedUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedUpdateOneWithoutCharacterNestedInput
+}
+
+export type CharacterCreateWithoutQuizGamesInput = {
+  charId?: bigint | number
+  charName: string
+  charImage: string
+  charProfileLayout: string
+  charImageFrame: string
+  charMessage: string
+  charKind?: string | null
+  charColor?: string
+  charMusic?: string | null
+  charLike?: string | null
+  charHate?: string | null
+  charMbti?: string | null
+  charBirthplace?: string | null
+  charAge?: string | null
+  charBirthday?: string | null
+  charHeight?: string | null
+  charPersonality?: string | null
+  charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
+  charPublicMode: number
+  aiUsed: number
+  creatorVisible?: number
+  charPublicLink: runtime.Bytes
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutCharactersInput
+  characterLikes?: Prisma.CharacterLikeCreateNestedManyWithoutCharacterInput
+  characterComments?: Prisma.CharacterCommentCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisCreateNestedOneWithoutCharacterInput
+}
+
+export type CharacterUncheckedCreateWithoutQuizGamesInput = {
+  charId?: bigint | number
+  charName: string
+  charImage: string
+  charProfileLayout: string
+  charImageFrame: string
+  charMessage: string
+  charKind?: string | null
+  charColor?: string
+  charMusic?: string | null
+  charLike?: string | null
+  charHate?: string | null
+  charMbti?: string | null
+  charBirthplace?: string | null
+  charAge?: string | null
+  charBirthday?: string | null
+  charHeight?: string | null
+  charPersonality?: string | null
+  charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
+  charPublicMode: number
+  aiUsed: number
+  creatorVisible?: number
+  charPublicLink: runtime.Bytes
+  charUploaderId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  characterLikes?: Prisma.CharacterLikeUncheckedCreateNestedManyWithoutCharacterInput
+  characterComments?: Prisma.CharacterCommentUncheckedCreateNestedManyWithoutCharacterInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedCreateNestedOneWithoutCharacterInput
+}
+
+export type CharacterCreateOrConnectWithoutQuizGamesInput = {
+  where: Prisma.CharacterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CharacterCreateWithoutQuizGamesInput, Prisma.CharacterUncheckedCreateWithoutQuizGamesInput>
+}
+
+export type CharacterUpsertWithoutQuizGamesInput = {
+  update: Prisma.XOR<Prisma.CharacterUpdateWithoutQuizGamesInput, Prisma.CharacterUncheckedUpdateWithoutQuizGamesInput>
+  create: Prisma.XOR<Prisma.CharacterCreateWithoutQuizGamesInput, Prisma.CharacterUncheckedCreateWithoutQuizGamesInput>
+  where?: Prisma.CharacterWhereInput
+}
+
+export type CharacterUpdateToOneWithWhereWithoutQuizGamesInput = {
+  where?: Prisma.CharacterWhereInput
+  data: Prisma.XOR<Prisma.CharacterUpdateWithoutQuizGamesInput, Prisma.CharacterUncheckedUpdateWithoutQuizGamesInput>
+}
+
+export type CharacterUpdateWithoutQuizGamesInput = {
+  charId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  charName?: Prisma.StringFieldUpdateOperationsInput | string
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
+  charProfileLayout?: Prisma.StringFieldUpdateOperationsInput | string
+  charImageFrame?: Prisma.StringFieldUpdateOperationsInput | string
+  charMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  charKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charColor?: Prisma.StringFieldUpdateOperationsInput | string
+  charMusic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charLike?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charHate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charMbti?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charBirthplace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charAge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charBirthday?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
+  aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutCharactersNestedInput
+  characterLikes?: Prisma.CharacterLikeUpdateManyWithoutCharacterNestedInput
+  characterComments?: Prisma.CharacterCommentUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUpdateOneWithoutCharacterNestedInput
+}
+
+export type CharacterUncheckedUpdateWithoutQuizGamesInput = {
+  charId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  charName?: Prisma.StringFieldUpdateOperationsInput | string
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
+  charProfileLayout?: Prisma.StringFieldUpdateOperationsInput | string
+  charImageFrame?: Prisma.StringFieldUpdateOperationsInput | string
+  charMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  charKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charColor?: Prisma.StringFieldUpdateOperationsInput | string
+  charMusic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charLike?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charHate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charMbti?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charBirthplace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charAge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charBirthday?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
+  aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  characterLikes?: Prisma.CharacterLikeUncheckedUpdateManyWithoutCharacterNestedInput
+  characterComments?: Prisma.CharacterCommentUncheckedUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedUpdateOneWithoutCharacterNestedInput
+}
+
+export type CharacterCreateWithoutQuizAnalysisInput = {
+  charId?: bigint | number
+  charName: string
+  charImage: string
+  charProfileLayout: string
+  charImageFrame: string
+  charMessage: string
+  charKind?: string | null
+  charColor?: string
+  charMusic?: string | null
+  charLike?: string | null
+  charHate?: string | null
+  charMbti?: string | null
+  charBirthplace?: string | null
+  charAge?: string | null
+  charBirthday?: string | null
+  charHeight?: string | null
+  charPersonality?: string | null
+  charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
+  charPublicMode: number
+  aiUsed: number
+  creatorVisible?: number
+  charPublicLink: runtime.Bytes
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  user: Prisma.UserCreateNestedOneWithoutCharactersInput
+  characterLikes?: Prisma.CharacterLikeCreateNestedManyWithoutCharacterInput
+  characterComments?: Prisma.CharacterCommentCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameCreateNestedManyWithoutCharacterInput
+}
+
+export type CharacterUncheckedCreateWithoutQuizAnalysisInput = {
+  charId?: bigint | number
+  charName: string
+  charImage: string
+  charProfileLayout: string
+  charImageFrame: string
+  charMessage: string
+  charKind?: string | null
+  charColor?: string
+  charMusic?: string | null
+  charLike?: string | null
+  charHate?: string | null
+  charMbti?: string | null
+  charBirthplace?: string | null
+  charAge?: string | null
+  charBirthday?: string | null
+  charHeight?: string | null
+  charPersonality?: string | null
+  charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: string | null
+  charPublicMode: number
+  aiUsed: number
+  creatorVisible?: number
+  charPublicLink: runtime.Bytes
+  charUploaderId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string | null
+  characterLikes?: Prisma.CharacterLikeUncheckedCreateNestedManyWithoutCharacterInput
+  characterComments?: Prisma.CharacterCommentUncheckedCreateNestedManyWithoutCharacterInput
+  quizGames?: Prisma.QuizGameUncheckedCreateNestedManyWithoutCharacterInput
+}
+
+export type CharacterCreateOrConnectWithoutQuizAnalysisInput = {
+  where: Prisma.CharacterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CharacterCreateWithoutQuizAnalysisInput, Prisma.CharacterUncheckedCreateWithoutQuizAnalysisInput>
+}
+
+export type CharacterUpsertWithoutQuizAnalysisInput = {
+  update: Prisma.XOR<Prisma.CharacterUpdateWithoutQuizAnalysisInput, Prisma.CharacterUncheckedUpdateWithoutQuizAnalysisInput>
+  create: Prisma.XOR<Prisma.CharacterCreateWithoutQuizAnalysisInput, Prisma.CharacterUncheckedCreateWithoutQuizAnalysisInput>
+  where?: Prisma.CharacterWhereInput
+}
+
+export type CharacterUpdateToOneWithWhereWithoutQuizAnalysisInput = {
+  where?: Prisma.CharacterWhereInput
+  data: Prisma.XOR<Prisma.CharacterUpdateWithoutQuizAnalysisInput, Prisma.CharacterUncheckedUpdateWithoutQuizAnalysisInput>
+}
+
+export type CharacterUpdateWithoutQuizAnalysisInput = {
+  charId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  charName?: Prisma.StringFieldUpdateOperationsInput | string
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
+  charProfileLayout?: Prisma.StringFieldUpdateOperationsInput | string
+  charImageFrame?: Prisma.StringFieldUpdateOperationsInput | string
+  charMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  charKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charColor?: Prisma.StringFieldUpdateOperationsInput | string
+  charMusic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charLike?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charHate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charMbti?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charBirthplace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charAge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charBirthday?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
+  aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutCharactersNestedInput
+  characterLikes?: Prisma.CharacterLikeUpdateManyWithoutCharacterNestedInput
+  characterComments?: Prisma.CharacterCommentUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUpdateManyWithoutCharacterNestedInput
+}
+
+export type CharacterUncheckedUpdateWithoutQuizAnalysisInput = {
+  charId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  charName?: Prisma.StringFieldUpdateOperationsInput | string
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
+  charProfileLayout?: Prisma.StringFieldUpdateOperationsInput | string
+  charImageFrame?: Prisma.StringFieldUpdateOperationsInput | string
+  charMessage?: Prisma.StringFieldUpdateOperationsInput | string
+  charKind?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charColor?: Prisma.StringFieldUpdateOperationsInput | string
+  charMusic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charLike?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charHate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charMbti?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charBirthplace?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charAge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charBirthday?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charHeight?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charPersonality?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charTmi?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  charArtist?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
+  aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
+  creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  characterLikes?: Prisma.CharacterLikeUncheckedUpdateManyWithoutCharacterNestedInput
+  characterComments?: Prisma.CharacterCommentUncheckedUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUncheckedUpdateManyWithoutCharacterNestedInput
 }
 
 export type CharacterCreateManyUserInput = {
@@ -1381,6 +1731,8 @@ export type CharacterUpdateWithoutUserInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   characterLikes?: Prisma.CharacterLikeUpdateManyWithoutCharacterNestedInput
   characterComments?: Prisma.CharacterCommentUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUpdateOneWithoutCharacterNestedInput
 }
 
 export type CharacterUncheckedUpdateWithoutUserInput = {
@@ -1411,6 +1763,8 @@ export type CharacterUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   characterLikes?: Prisma.CharacterLikeUncheckedUpdateManyWithoutCharacterNestedInput
   characterComments?: Prisma.CharacterCommentUncheckedUpdateManyWithoutCharacterNestedInput
+  quizGames?: Prisma.QuizGameUncheckedUpdateManyWithoutCharacterNestedInput
+  quizAnalysis?: Prisma.QuizAnalysisUncheckedUpdateOneWithoutCharacterNestedInput
 }
 
 export type CharacterUncheckedUpdateManyWithoutUserInput = {
@@ -1449,11 +1803,13 @@ export type CharacterUncheckedUpdateManyWithoutUserInput = {
 export type CharacterCountOutputType = {
   characterLikes: number
   characterComments: number
+  quizGames: number
 }
 
 export type CharacterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   characterLikes?: boolean | CharacterCountOutputTypeCountCharacterLikesArgs
   characterComments?: boolean | CharacterCountOutputTypeCountCharacterCommentsArgs
+  quizGames?: boolean | CharacterCountOutputTypeCountQuizGamesArgs
 }
 
 /**
@@ -1478,6 +1834,13 @@ export type CharacterCountOutputTypeCountCharacterLikesArgs<ExtArgs extends runt
  */
 export type CharacterCountOutputTypeCountCharacterCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.CharacterCommentWhereInput
+}
+
+/**
+ * CharacterCountOutputType without action
+ */
+export type CharacterCountOutputTypeCountQuizGamesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.QuizGameWhereInput
 }
 
 
@@ -1511,6 +1874,8 @@ export type CharacterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   characterLikes?: boolean | Prisma.Character$characterLikesArgs<ExtArgs>
   characterComments?: boolean | Prisma.Character$characterCommentsArgs<ExtArgs>
+  quizGames?: boolean | Prisma.Character$quizGamesArgs<ExtArgs>
+  quizAnalysis?: boolean | Prisma.Character$quizAnalysisArgs<ExtArgs>
   _count?: boolean | Prisma.CharacterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["character"]>
 
@@ -1550,6 +1915,8 @@ export type CharacterInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   characterLikes?: boolean | Prisma.Character$characterLikesArgs<ExtArgs>
   characterComments?: boolean | Prisma.Character$characterCommentsArgs<ExtArgs>
+  quizGames?: boolean | Prisma.Character$quizGamesArgs<ExtArgs>
+  quizAnalysis?: boolean | Prisma.Character$quizAnalysisArgs<ExtArgs>
   _count?: boolean | Prisma.CharacterCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1559,6 +1926,8 @@ export type $CharacterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     user: Prisma.$UserPayload<ExtArgs>
     characterLikes: Prisma.$CharacterLikePayload<ExtArgs>[]
     characterComments: Prisma.$CharacterCommentPayload<ExtArgs>[]
+    quizGames: Prisma.$QuizGamePayload<ExtArgs>[]
+    quizAnalysis: Prisma.$QuizAnalysisPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     charId: bigint
@@ -1933,6 +2302,8 @@ export interface Prisma__CharacterClient<T, Null = never, ExtArgs extends runtim
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   characterLikes<T extends Prisma.Character$characterLikesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Character$characterLikesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CharacterLikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   characterComments<T extends Prisma.Character$characterCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Character$characterCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CharacterCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  quizGames<T extends Prisma.Character$quizGamesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Character$quizGamesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuizGamePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  quizAnalysis<T extends Prisma.Character$quizAnalysisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Character$quizAnalysisArgs<ExtArgs>>): Prisma.Prisma__QuizAnalysisClient<runtime.Types.Result.GetResult<Prisma.$QuizAnalysisPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2381,6 +2752,49 @@ export type Character$characterCommentsArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.CharacterCommentScalarFieldEnum | Prisma.CharacterCommentScalarFieldEnum[]
+}
+
+/**
+ * Character.quizGames
+ */
+export type Character$quizGamesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuizGame
+   */
+  select?: Prisma.QuizGameSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuizGame
+   */
+  omit?: Prisma.QuizGameOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuizGameInclude<ExtArgs> | null
+  where?: Prisma.QuizGameWhereInput
+  orderBy?: Prisma.QuizGameOrderByWithRelationInput | Prisma.QuizGameOrderByWithRelationInput[]
+  cursor?: Prisma.QuizGameWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.QuizGameScalarFieldEnum | Prisma.QuizGameScalarFieldEnum[]
+}
+
+/**
+ * Character.quizAnalysis
+ */
+export type Character$quizAnalysisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the QuizAnalysis
+   */
+  select?: Prisma.QuizAnalysisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the QuizAnalysis
+   */
+  omit?: Prisma.QuizAnalysisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.QuizAnalysisInclude<ExtArgs> | null
+  where?: Prisma.QuizAnalysisWhereInput
 }
 
 /**
