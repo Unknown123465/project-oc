@@ -76,3 +76,13 @@ export type CharacterLike = Prisma.CharacterLikeModel
  * 
  */
 export type CharacterComment = Prisma.CharacterCommentModel
+/**
+ * Model QuizGame
+ * 
+ */
+export type QuizGame = Prisma.QuizGameModel
+/**
+ * Model QuizAnalysis
+ * 
+ */
+export type QuizAnalysis = Prisma.QuizAnalysisModel

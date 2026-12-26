@@ -174,6 +174,8 @@ model Character {
 
   characterLikes    CharacterLike[]
   characterComments CharacterComment[]
+  quizGames         QuizGame[]
+  quizAnalysis      QuizAnalysis?
 
   createdAt DateTime  @default(now()) @db.DateTime(0)
   updatedAt DateTime? @updatedAt @db.DateTime(0)
@@ -245,4 +247,52 @@ model CharacterComment {
   // userId FK에 쓸 인덱스. MySQL이 FK에 인덱스를 자동으로 만들지만 좋아요처럼 명시해 둔다.
   @@index([userId], map: "idx_charactercomment_user")
   @@map("charactercomment")
+}
+
+// OC Quiz(스무고개 사이트)의 게임 한 판. 이 저장소에서는 쓰지 않는다.
+// db push가 스키마에 없는 테이블을 지우므로 여기서 함께 관리한다.
+//
+// 횟수는 클라이언트 값을 믿지 않고 여기 저장된 값으로 센다. 만든 지 1일이 지난 행은
+// OC Quiz의 크론이 지운다. 캐릭터가 지워지면 게임도 같이 지운다.
+model QuizGame {
+  gameId         BigInt @id @default(autoincrement()) @db.UnsignedBigInt
+  publicId       Bytes  @unique(map: "idx_quizgame_public_id") @db.Binary(16)
+  charPublicLink Bytes  @db.Binary(16)
+  /// random, code 중 하나
+  mode           String @db.VarChar(6)
+  /// progress, success, failure 중 하나
+  status         String @default("progress") @db.Char(8)
+  questionLimit  Int    @db.UnsignedTinyInt
+  answerLimit    Int    @db.UnsignedTinyInt
+  questionCount  Int    @default(0) @db.UnsignedTinyInt
+  answerCount    Int    @default(0) @db.UnsignedTinyInt
+  /// 봐준 재시도를 썼는지(1 사용, 0 사용 안 함)
+  retryUsed      Int    @default(0) @db.UnsignedTinyInt
+  /// 랜덤 게임의 후보 이름 4개(정답 1개, AI가 판마다 만든 이름 3개). 섞은 순서대로 넣는다. 캐릭터 코드로 시작한 게임은 null이다.
+  candidates     Json?
+
+  character Character @relation(fields: [charPublicLink], references: [charPublicLink], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @db.DateTime(0)
+
+  @@index([charPublicLink], map: "idx_quizgame_char")
+  @@index([createdAt], map: "idx_quizgame_created")
+  @@map("quizgame")
+}
+
+// OC Quiz에서 AI가 캐릭터 이미지를 읽은 결과. 캐릭터 하나에 한 행이고, 캐릭터가 지워지면 같이 지운다.
+model QuizAnalysis {
+  charPublicLink Bytes     @id @db.Binary(16)
+  /// AI가 이미지를 보고 쓴 외형 설명. 아직 성공한 적이 없으면 null이다.
+  appearance     String?   @db.Text
+  /// 안전 필터에 막힌 횟수. 10 이상이면 더 분석하지 않는다. 캐릭터가 수정되면 0으로 되돌린다.
+  blockedCount   Int       @default(0) @db.UnsignedTinyInt
+  /// 마지막으로 분석을 시도할 때의 character.updatedAt. 지금 값과 다르면 다시 분석한다.
+  charUpdatedAt  DateTime? @db.DateTime(0)
+
+  character Character @relation(fields: [charPublicLink], references: [charPublicLink], onDelete: Cascade)
+
+  createdAt DateTime @default(now()) @db.DateTime(0)
+
+  @@map("quizanalysis")
 }
