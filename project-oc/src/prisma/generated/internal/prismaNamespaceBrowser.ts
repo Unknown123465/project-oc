@@ -220,6 +220,8 @@ export const QuizGameScalarFieldEnum = {
   answerCount: 'answerCount',
   retryUsed: 'retryUsed',
   candidates: 'candidates',
+  questions: 'questions',
+  replies: 'replies',
   createdAt: 'createdAt'
 } as const
 
@@ -230,7 +232,7 @@ export const QuizAnalysisScalarFieldEnum = {
   charPublicLink: 'charPublicLink',
   appearance: 'appearance',
   blockedCount: 'blockedCount',
-  charUpdatedAt: 'charUpdatedAt',
+  charImage: 'charImage',
   createdAt: 'createdAt'
 } as const
 
@@ -375,7 +377,8 @@ export type QuizGameOrderByRelevanceFieldEnum = (typeof QuizGameOrderByRelevance
 
 
 export const QuizAnalysisOrderByRelevanceFieldEnum = {
-  appearance: 'appearance'
+  appearance: 'appearance',
+  charImage: 'charImage'
 } as const
 
 export type QuizAnalysisOrderByRelevanceFieldEnum = (typeof QuizAnalysisOrderByRelevanceFieldEnum)[keyof typeof QuizAnalysisOrderByRelevanceFieldEnum]
