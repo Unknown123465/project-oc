@@ -270,6 +270,10 @@ model QuizGame {
   retryUsed      Int    @default(0) @db.UnsignedTinyInt
   /// 랜덤 게임의 후보 이름 4개(정답 1개, AI가 판마다 만든 이름 3개). 섞은 순서대로 넣는다. 캐릭터 코드로 시작한 게임은 null이다.
   candidates     Json?
+  /// 참여자가 한 질문들(string[], 하나에 100자 이하). 순서대로 넣고, 아직 질문이 없으면 null이다.
+  questions      Json?
+  /// 질문에 대한 AI의 답변들(string[], 하나에 20자 이하). questions와 같은 순서로 짝을 맞춘다. 정답을 외친 횟수인 answerCount와는 상관없다.
+  replies        Json?
 
   character Character @relation(fields: [charPublicLink], references: [charPublicLink], onDelete: Cascade)
 
@@ -285,10 +289,10 @@ model QuizAnalysis {
   charPublicLink Bytes     @id @db.Binary(16)
   /// AI가 이미지를 보고 쓴 외형 설명. 아직 성공한 적이 없으면 null이다.
   appearance     String?   @db.Text
-  /// 안전 필터에 막힌 횟수. 10 이상이면 더 분석하지 않는다. 캐릭터가 수정되면 0으로 되돌린다.
+  /// 안전 필터에 막힌 횟수. 10 이상이면 더 분석하지 않는다. 이미지가 바뀌면 0부터 다시 센다.
   blockedCount   Int       @default(0) @db.UnsignedTinyInt
-  /// 마지막으로 분석을 시도할 때의 character.updatedAt. 지금 값과 다르면 다시 분석한다.
-  charUpdatedAt  DateTime? @db.DateTime(0)
+  /// 마지막으로 분석을 시도한 이미지의 파일명. character.charImage와 다르면 이미지가 바뀐 것이라 다시 분석한다.
+  charImage      String    @db.VarChar(41)
 
   character Character @relation(fields: [charPublicLink], references: [charPublicLink], onDelete: Cascade)
 

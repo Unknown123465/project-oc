@@ -38,7 +38,7 @@ export type QuizAnalysisMinAggregateOutputType = {
   charPublicLink: runtime.Bytes | null
   appearance: string | null
   blockedCount: number | null
-  charUpdatedAt: Date | null
+  charImage: string | null
   createdAt: Date | null
 }
 
@@ -46,7 +46,7 @@ export type QuizAnalysisMaxAggregateOutputType = {
   charPublicLink: runtime.Bytes | null
   appearance: string | null
   blockedCount: number | null
-  charUpdatedAt: Date | null
+  charImage: string | null
   createdAt: Date | null
 }
 
@@ -54,7 +54,7 @@ export type QuizAnalysisCountAggregateOutputType = {
   charPublicLink: number
   appearance: number
   blockedCount: number
-  charUpdatedAt: number
+  charImage: number
   createdAt: number
   _all: number
 }
@@ -72,7 +72,7 @@ export type QuizAnalysisMinAggregateInputType = {
   charPublicLink?: true
   appearance?: true
   blockedCount?: true
-  charUpdatedAt?: true
+  charImage?: true
   createdAt?: true
 }
 
@@ -80,7 +80,7 @@ export type QuizAnalysisMaxAggregateInputType = {
   charPublicLink?: true
   appearance?: true
   blockedCount?: true
-  charUpdatedAt?: true
+  charImage?: true
   createdAt?: true
 }
 
@@ -88,7 +88,7 @@ export type QuizAnalysisCountAggregateInputType = {
   charPublicLink?: true
   appearance?: true
   blockedCount?: true
-  charUpdatedAt?: true
+  charImage?: true
   createdAt?: true
   _all?: true
 }
@@ -183,7 +183,7 @@ export type QuizAnalysisGroupByOutputType = {
   charPublicLink: runtime.Bytes
   appearance: string | null
   blockedCount: number
-  charUpdatedAt: Date | null
+  charImage: string
   createdAt: Date
   _count: QuizAnalysisCountAggregateOutputType | null
   _avg: QuizAnalysisAvgAggregateOutputType | null
@@ -214,7 +214,7 @@ export type QuizAnalysisWhereInput = {
   charPublicLink?: Prisma.BytesFilter<"QuizAnalysis"> | runtime.Bytes
   appearance?: Prisma.StringNullableFilter<"QuizAnalysis"> | string | null
   blockedCount?: Prisma.IntFilter<"QuizAnalysis"> | number
-  charUpdatedAt?: Prisma.DateTimeNullableFilter<"QuizAnalysis"> | Date | string | null
+  charImage?: Prisma.StringFilter<"QuizAnalysis"> | string
   createdAt?: Prisma.DateTimeFilter<"QuizAnalysis"> | Date | string
   character?: Prisma.XOR<Prisma.CharacterScalarRelationFilter, Prisma.CharacterWhereInput>
 }
@@ -223,7 +223,7 @@ export type QuizAnalysisOrderByWithRelationInput = {
   charPublicLink?: Prisma.SortOrder
   appearance?: Prisma.SortOrderInput | Prisma.SortOrder
   blockedCount?: Prisma.SortOrder
-  charUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  charImage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   character?: Prisma.CharacterOrderByWithRelationInput
   _relevance?: Prisma.QuizAnalysisOrderByRelevanceInput
@@ -236,7 +236,7 @@ export type QuizAnalysisWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.QuizAnalysisWhereInput | Prisma.QuizAnalysisWhereInput[]
   appearance?: Prisma.StringNullableFilter<"QuizAnalysis"> | string | null
   blockedCount?: Prisma.IntFilter<"QuizAnalysis"> | number
-  charUpdatedAt?: Prisma.DateTimeNullableFilter<"QuizAnalysis"> | Date | string | null
+  charImage?: Prisma.StringFilter<"QuizAnalysis"> | string
   createdAt?: Prisma.DateTimeFilter<"QuizAnalysis"> | Date | string
   character?: Prisma.XOR<Prisma.CharacterScalarRelationFilter, Prisma.CharacterWhereInput>
 }, "charPublicLink">
@@ -245,7 +245,7 @@ export type QuizAnalysisOrderByWithAggregationInput = {
   charPublicLink?: Prisma.SortOrder
   appearance?: Prisma.SortOrderInput | Prisma.SortOrder
   blockedCount?: Prisma.SortOrder
-  charUpdatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  charImage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.QuizAnalysisCountOrderByAggregateInput
   _avg?: Prisma.QuizAnalysisAvgOrderByAggregateInput
@@ -261,14 +261,14 @@ export type QuizAnalysisScalarWhereWithAggregatesInput = {
   charPublicLink?: Prisma.BytesWithAggregatesFilter<"QuizAnalysis"> | runtime.Bytes
   appearance?: Prisma.StringNullableWithAggregatesFilter<"QuizAnalysis"> | string | null
   blockedCount?: Prisma.IntWithAggregatesFilter<"QuizAnalysis"> | number
-  charUpdatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"QuizAnalysis"> | Date | string | null
+  charImage?: Prisma.StringWithAggregatesFilter<"QuizAnalysis"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"QuizAnalysis"> | Date | string
 }
 
 export type QuizAnalysisCreateInput = {
   appearance?: string | null
   blockedCount?: number
-  charUpdatedAt?: Date | string | null
+  charImage: string
   createdAt?: Date | string
   character: Prisma.CharacterCreateNestedOneWithoutQuizAnalysisInput
 }
@@ -277,14 +277,14 @@ export type QuizAnalysisUncheckedCreateInput = {
   charPublicLink: runtime.Bytes
   appearance?: string | null
   blockedCount?: number
-  charUpdatedAt?: Date | string | null
+  charImage: string
   createdAt?: Date | string
 }
 
 export type QuizAnalysisUpdateInput = {
   appearance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockedCount?: Prisma.IntFieldUpdateOperationsInput | number
-  charUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   character?: Prisma.CharacterUpdateOneRequiredWithoutQuizAnalysisNestedInput
 }
@@ -293,7 +293,7 @@ export type QuizAnalysisUncheckedUpdateInput = {
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   appearance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockedCount?: Prisma.IntFieldUpdateOperationsInput | number
-  charUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -301,14 +301,14 @@ export type QuizAnalysisCreateManyInput = {
   charPublicLink: runtime.Bytes
   appearance?: string | null
   blockedCount?: number
-  charUpdatedAt?: Date | string | null
+  charImage: string
   createdAt?: Date | string
 }
 
 export type QuizAnalysisUpdateManyMutationInput = {
   appearance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockedCount?: Prisma.IntFieldUpdateOperationsInput | number
-  charUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -316,7 +316,7 @@ export type QuizAnalysisUncheckedUpdateManyInput = {
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   appearance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockedCount?: Prisma.IntFieldUpdateOperationsInput | number
-  charUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -335,7 +335,7 @@ export type QuizAnalysisCountOrderByAggregateInput = {
   charPublicLink?: Prisma.SortOrder
   appearance?: Prisma.SortOrder
   blockedCount?: Prisma.SortOrder
-  charUpdatedAt?: Prisma.SortOrder
+  charImage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -347,7 +347,7 @@ export type QuizAnalysisMaxOrderByAggregateInput = {
   charPublicLink?: Prisma.SortOrder
   appearance?: Prisma.SortOrder
   blockedCount?: Prisma.SortOrder
-  charUpdatedAt?: Prisma.SortOrder
+  charImage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -355,7 +355,7 @@ export type QuizAnalysisMinOrderByAggregateInput = {
   charPublicLink?: Prisma.SortOrder
   appearance?: Prisma.SortOrder
   blockedCount?: Prisma.SortOrder
-  charUpdatedAt?: Prisma.SortOrder
+  charImage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -398,14 +398,14 @@ export type QuizAnalysisUncheckedUpdateOneWithoutCharacterNestedInput = {
 export type QuizAnalysisCreateWithoutCharacterInput = {
   appearance?: string | null
   blockedCount?: number
-  charUpdatedAt?: Date | string | null
+  charImage: string
   createdAt?: Date | string
 }
 
 export type QuizAnalysisUncheckedCreateWithoutCharacterInput = {
   appearance?: string | null
   blockedCount?: number
-  charUpdatedAt?: Date | string | null
+  charImage: string
   createdAt?: Date | string
 }
 
@@ -428,14 +428,14 @@ export type QuizAnalysisUpdateToOneWithWhereWithoutCharacterInput = {
 export type QuizAnalysisUpdateWithoutCharacterInput = {
   appearance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockedCount?: Prisma.IntFieldUpdateOperationsInput | number
-  charUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type QuizAnalysisUncheckedUpdateWithoutCharacterInput = {
   appearance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   blockedCount?: Prisma.IntFieldUpdateOperationsInput | number
-  charUpdatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  charImage?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -445,7 +445,7 @@ export type QuizAnalysisSelect<ExtArgs extends runtime.Types.Extensions.Internal
   charPublicLink?: boolean
   appearance?: boolean
   blockedCount?: boolean
-  charUpdatedAt?: boolean
+  charImage?: boolean
   createdAt?: boolean
   character?: boolean | Prisma.CharacterDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quizAnalysis"]>
@@ -456,11 +456,11 @@ export type QuizAnalysisSelectScalar = {
   charPublicLink?: boolean
   appearance?: boolean
   blockedCount?: boolean
-  charUpdatedAt?: boolean
+  charImage?: boolean
   createdAt?: boolean
 }
 
-export type QuizAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"charPublicLink" | "appearance" | "blockedCount" | "charUpdatedAt" | "createdAt", ExtArgs["result"]["quizAnalysis"]>
+export type QuizAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"charPublicLink" | "appearance" | "blockedCount" | "charImage" | "createdAt", ExtArgs["result"]["quizAnalysis"]>
 export type QuizAnalysisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   character?: boolean | Prisma.CharacterDefaultArgs<ExtArgs>
 }
@@ -477,13 +477,13 @@ export type $QuizAnalysisPayload<ExtArgs extends runtime.Types.Extensions.Intern
      */
     appearance: string | null
     /**
-     * 안전 필터에 막힌 횟수. 10 이상이면 더 분석하지 않는다. 캐릭터가 수정되면 0으로 되돌린다.
+     * 안전 필터에 막힌 횟수. 10 이상이면 더 분석하지 않는다. 이미지가 바뀌면 0부터 다시 센다.
      */
     blockedCount: number
     /**
-     * 마지막으로 분석을 시도할 때의 character.updatedAt. 지금 값과 다르면 다시 분석한다.
+     * 마지막으로 분석을 시도한 이미지의 파일명. character.charImage와 다르면 이미지가 바뀐 것이라 다시 분석한다.
      */
-    charUpdatedAt: Date | null
+    charImage: string
     createdAt: Date
   }, ExtArgs["result"]["quizAnalysis"]>
   composites: {}
@@ -858,7 +858,7 @@ export interface QuizAnalysisFieldRefs {
   readonly charPublicLink: Prisma.FieldRef<"QuizAnalysis", 'Bytes'>
   readonly appearance: Prisma.FieldRef<"QuizAnalysis", 'String'>
   readonly blockedCount: Prisma.FieldRef<"QuizAnalysis", 'Int'>
-  readonly charUpdatedAt: Prisma.FieldRef<"QuizAnalysis", 'DateTime'>
+  readonly charImage: Prisma.FieldRef<"QuizAnalysis", 'String'>
   readonly createdAt: Prisma.FieldRef<"QuizAnalysis", 'DateTime'>
 }
     
