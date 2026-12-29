@@ -55,6 +55,7 @@ export type QuizGameMinAggregateOutputType = {
   questionCount: number | null
   answerCount: number | null
   retryUsed: number | null
+  lastAnswer: string | null
   createdAt: Date | null
 }
 
@@ -69,6 +70,7 @@ export type QuizGameMaxAggregateOutputType = {
   questionCount: number | null
   answerCount: number | null
   retryUsed: number | null
+  lastAnswer: string | null
   createdAt: Date | null
 }
 
@@ -86,6 +88,7 @@ export type QuizGameCountAggregateOutputType = {
   candidates: number
   questions: number
   replies: number
+  lastAnswer: number
   createdAt: number
   _all: number
 }
@@ -120,6 +123,7 @@ export type QuizGameMinAggregateInputType = {
   questionCount?: true
   answerCount?: true
   retryUsed?: true
+  lastAnswer?: true
   createdAt?: true
 }
 
@@ -134,6 +138,7 @@ export type QuizGameMaxAggregateInputType = {
   questionCount?: true
   answerCount?: true
   retryUsed?: true
+  lastAnswer?: true
   createdAt?: true
 }
 
@@ -151,6 +156,7 @@ export type QuizGameCountAggregateInputType = {
   candidates?: true
   questions?: true
   replies?: true
+  lastAnswer?: true
   createdAt?: true
   _all?: true
 }
@@ -255,6 +261,7 @@ export type QuizGameGroupByOutputType = {
   candidates: runtime.JsonValue | null
   questions: runtime.JsonValue | null
   replies: runtime.JsonValue | null
+  lastAnswer: string | null
   createdAt: Date
   _count: QuizGameCountAggregateOutputType | null
   _avg: QuizGameAvgAggregateOutputType | null
@@ -295,6 +302,7 @@ export type QuizGameWhereInput = {
   candidates?: Prisma.JsonNullableFilter<"QuizGame">
   questions?: Prisma.JsonNullableFilter<"QuizGame">
   replies?: Prisma.JsonNullableFilter<"QuizGame">
+  lastAnswer?: Prisma.StringNullableFilter<"QuizGame"> | string | null
   createdAt?: Prisma.DateTimeFilter<"QuizGame"> | Date | string
   character?: Prisma.XOR<Prisma.CharacterScalarRelationFilter, Prisma.CharacterWhereInput>
 }
@@ -313,6 +321,7 @@ export type QuizGameOrderByWithRelationInput = {
   candidates?: Prisma.SortOrderInput | Prisma.SortOrder
   questions?: Prisma.SortOrderInput | Prisma.SortOrder
   replies?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastAnswer?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   character?: Prisma.CharacterOrderByWithRelationInput
   _relevance?: Prisma.QuizGameOrderByRelevanceInput
@@ -335,6 +344,7 @@ export type QuizGameWhereUniqueInput = Prisma.AtLeast<{
   candidates?: Prisma.JsonNullableFilter<"QuizGame">
   questions?: Prisma.JsonNullableFilter<"QuizGame">
   replies?: Prisma.JsonNullableFilter<"QuizGame">
+  lastAnswer?: Prisma.StringNullableFilter<"QuizGame"> | string | null
   createdAt?: Prisma.DateTimeFilter<"QuizGame"> | Date | string
   character?: Prisma.XOR<Prisma.CharacterScalarRelationFilter, Prisma.CharacterWhereInput>
 }, "gameId" | "publicId">
@@ -353,6 +363,7 @@ export type QuizGameOrderByWithAggregationInput = {
   candidates?: Prisma.SortOrderInput | Prisma.SortOrder
   questions?: Prisma.SortOrderInput | Prisma.SortOrder
   replies?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastAnswer?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.QuizGameCountOrderByAggregateInput
   _avg?: Prisma.QuizGameAvgOrderByAggregateInput
@@ -378,6 +389,7 @@ export type QuizGameScalarWhereWithAggregatesInput = {
   candidates?: Prisma.JsonNullableWithAggregatesFilter<"QuizGame">
   questions?: Prisma.JsonNullableWithAggregatesFilter<"QuizGame">
   replies?: Prisma.JsonNullableWithAggregatesFilter<"QuizGame">
+  lastAnswer?: Prisma.StringNullableWithAggregatesFilter<"QuizGame"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"QuizGame"> | Date | string
 }
 
@@ -394,6 +406,7 @@ export type QuizGameCreateInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: string | null
   createdAt?: Date | string
   character: Prisma.CharacterCreateNestedOneWithoutQuizGamesInput
 }
@@ -412,6 +425,7 @@ export type QuizGameUncheckedCreateInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: string | null
   createdAt?: Date | string
 }
 
@@ -428,6 +442,7 @@ export type QuizGameUpdateInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   character?: Prisma.CharacterUpdateOneRequiredWithoutQuizGamesNestedInput
 }
@@ -446,6 +461,7 @@ export type QuizGameUncheckedUpdateInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -463,6 +479,7 @@ export type QuizGameCreateManyInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: string | null
   createdAt?: Date | string
 }
 
@@ -479,6 +496,7 @@ export type QuizGameUpdateManyMutationInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -496,6 +514,7 @@ export type QuizGameUncheckedUpdateManyInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -529,6 +548,7 @@ export type QuizGameCountOrderByAggregateInput = {
   candidates?: Prisma.SortOrder
   questions?: Prisma.SortOrder
   replies?: Prisma.SortOrder
+  lastAnswer?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -552,6 +572,7 @@ export type QuizGameMaxOrderByAggregateInput = {
   questionCount?: Prisma.SortOrder
   answerCount?: Prisma.SortOrder
   retryUsed?: Prisma.SortOrder
+  lastAnswer?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -566,6 +587,7 @@ export type QuizGameMinOrderByAggregateInput = {
   questionCount?: Prisma.SortOrder
   answerCount?: Prisma.SortOrder
   retryUsed?: Prisma.SortOrder
+  lastAnswer?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -633,6 +655,7 @@ export type QuizGameCreateWithoutCharacterInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: string | null
   createdAt?: Date | string
 }
 
@@ -649,6 +672,7 @@ export type QuizGameUncheckedCreateWithoutCharacterInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: string | null
   createdAt?: Date | string
 }
 
@@ -695,6 +719,7 @@ export type QuizGameScalarWhereInput = {
   candidates?: Prisma.JsonNullableFilter<"QuizGame">
   questions?: Prisma.JsonNullableFilter<"QuizGame">
   replies?: Prisma.JsonNullableFilter<"QuizGame">
+  lastAnswer?: Prisma.StringNullableFilter<"QuizGame"> | string | null
   createdAt?: Prisma.DateTimeFilter<"QuizGame"> | Date | string
 }
 
@@ -711,6 +736,7 @@ export type QuizGameCreateManyCharacterInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: string | null
   createdAt?: Date | string
 }
 
@@ -727,6 +753,7 @@ export type QuizGameUpdateWithoutCharacterInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -743,6 +770,7 @@ export type QuizGameUncheckedUpdateWithoutCharacterInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -759,6 +787,7 @@ export type QuizGameUncheckedUpdateManyWithoutCharacterInput = {
   candidates?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   questions?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   replies?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  lastAnswer?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -778,6 +807,7 @@ export type QuizGameSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   candidates?: boolean
   questions?: boolean
   replies?: boolean
+  lastAnswer?: boolean
   createdAt?: boolean
   character?: boolean | Prisma.CharacterDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["quizGame"]>
@@ -798,10 +828,11 @@ export type QuizGameSelectScalar = {
   candidates?: boolean
   questions?: boolean
   replies?: boolean
+  lastAnswer?: boolean
   createdAt?: boolean
 }
 
-export type QuizGameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"gameId" | "publicId" | "charPublicLink" | "mode" | "status" | "questionLimit" | "answerLimit" | "questionCount" | "answerCount" | "retryUsed" | "candidates" | "questions" | "replies" | "createdAt", ExtArgs["result"]["quizGame"]>
+export type QuizGameOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"gameId" | "publicId" | "charPublicLink" | "mode" | "status" | "questionLimit" | "answerLimit" | "questionCount" | "answerCount" | "retryUsed" | "candidates" | "questions" | "replies" | "lastAnswer" | "createdAt", ExtArgs["result"]["quizGame"]>
 export type QuizGameInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   character?: boolean | Prisma.CharacterDefaultArgs<ExtArgs>
 }
@@ -843,6 +874,10 @@ export type $QuizGamePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
      * 질문에 대한 AI의 답변들(string[], 하나에 20자 이하). questions와 같은 순서로 짝을 맞춘다. 정답을 외친 횟수인 answerCount와는 상관없다.
      */
     replies: runtime.JsonValue | null
+    /**
+     * 참여자가 마지막으로 외친 이름(20자 이하). 아직 정답을 외치지 않았으면 null이다.
+     */
+    lastAnswer: string | null
     createdAt: Date
   }, ExtArgs["result"]["quizGame"]>
   composites: {}
@@ -1227,6 +1262,7 @@ export interface QuizGameFieldRefs {
   readonly candidates: Prisma.FieldRef<"QuizGame", 'Json'>
   readonly questions: Prisma.FieldRef<"QuizGame", 'Json'>
   readonly replies: Prisma.FieldRef<"QuizGame", 'Json'>
+  readonly lastAnswer: Prisma.FieldRef<"QuizGame", 'String'>
   readonly createdAt: Prisma.FieldRef<"QuizGame", 'DateTime'>
 }
     

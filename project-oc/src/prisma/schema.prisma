@@ -274,6 +274,8 @@ model QuizGame {
   questions      Json?
   /// 질문에 대한 AI의 답변들(string[], 하나에 20자 이하). questions와 같은 순서로 짝을 맞춘다. 정답을 외친 횟수인 answerCount와는 상관없다.
   replies        Json?
+  /// 참여자가 마지막으로 외친 이름(20자 이하). 아직 정답을 외치지 않았으면 null이다.
+  lastAnswer     String? @db.VarChar(20)
 
   character Character @relation(fields: [charPublicLink], references: [charPublicLink], onDelete: Cascade)
 
