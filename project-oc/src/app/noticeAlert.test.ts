@@ -48,12 +48,13 @@ describe("NOTICE_ALERT 형식", () => {
 });
 
 describe("HTML 정화", () => {
+	/* jsdom을 처음 불러오는 테스트라 기본 제한 5초를 넘긴 적이 있어(6.1초) 30초로 늘렸다. */
 	it("허용한 태그와 링크는 남긴다", async () => {
 		const head = "1월 9일부터 <strong>처리방침</strong>이 바뀌어요.";
 		const body = '<a href="/privacy">처리방침</a><br><a href="https://example.com" target="_blank" rel="noopener">밖</a>';
 
 		await expect(sanitizeNoticeHTML(head, body)).resolves.toEqual({head, body});
-	});
+	}, 30000);
 
 	it("스크립트, 이벤트 속성, javascript 주소는 지운다", async () => {
 		const result = await sanitizeNoticeHTML(
