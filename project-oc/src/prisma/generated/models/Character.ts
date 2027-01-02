@@ -62,6 +62,7 @@ export type CharacterMinAggregateOutputType = {
   charPublicMode: number | null
   aiUsed: number | null
   creatorVisible: number | null
+  quizAiAllowed: boolean | null
   charPublicLink: runtime.Bytes | null
   charUploaderId: string | null
   createdAt: Date | null
@@ -90,6 +91,7 @@ export type CharacterMaxAggregateOutputType = {
   charPublicMode: number | null
   aiUsed: number | null
   creatorVisible: number | null
+  quizAiAllowed: boolean | null
   charPublicLink: runtime.Bytes | null
   charUploaderId: string | null
   createdAt: Date | null
@@ -119,6 +121,7 @@ export type CharacterCountAggregateOutputType = {
   charPublicMode: number
   aiUsed: number
   creatorVisible: number
+  quizAiAllowed: number
   charPublicLink: number
   charUploaderId: number
   createdAt: number
@@ -163,6 +166,7 @@ export type CharacterMinAggregateInputType = {
   charPublicMode?: true
   aiUsed?: true
   creatorVisible?: true
+  quizAiAllowed?: true
   charPublicLink?: true
   charUploaderId?: true
   createdAt?: true
@@ -191,6 +195,7 @@ export type CharacterMaxAggregateInputType = {
   charPublicMode?: true
   aiUsed?: true
   creatorVisible?: true
+  quizAiAllowed?: true
   charPublicLink?: true
   charUploaderId?: true
   createdAt?: true
@@ -220,6 +225,7 @@ export type CharacterCountAggregateInputType = {
   charPublicMode?: true
   aiUsed?: true
   creatorVisible?: true
+  quizAiAllowed?: true
   charPublicLink?: true
   charUploaderId?: true
   createdAt?: true
@@ -336,6 +342,7 @@ export type CharacterGroupByOutputType = {
   charPublicMode: number
   aiUsed: number
   creatorVisible: number
+  quizAiAllowed: boolean
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt: Date
@@ -388,6 +395,7 @@ export type CharacterWhereInput = {
   charPublicMode?: Prisma.IntFilter<"Character"> | number
   aiUsed?: Prisma.IntFilter<"Character"> | number
   creatorVisible?: Prisma.IntFilter<"Character"> | number
+  quizAiAllowed?: Prisma.BoolFilter<"Character"> | boolean
   charPublicLink?: Prisma.BytesFilter<"Character"> | runtime.Bytes
   charUploaderId?: Prisma.StringFilter<"Character"> | string
   createdAt?: Prisma.DateTimeFilter<"Character"> | Date | string
@@ -422,6 +430,7 @@ export type CharacterOrderByWithRelationInput = {
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
   creatorVisible?: Prisma.SortOrder
+  quizAiAllowed?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -461,6 +470,7 @@ export type CharacterWhereUniqueInput = Prisma.AtLeast<{
   charPublicMode?: Prisma.IntFilter<"Character"> | number
   aiUsed?: Prisma.IntFilter<"Character"> | number
   creatorVisible?: Prisma.IntFilter<"Character"> | number
+  quizAiAllowed?: Prisma.BoolFilter<"Character"> | boolean
   charUploaderId?: Prisma.StringFilter<"Character"> | string
   createdAt?: Prisma.DateTimeFilter<"Character"> | Date | string
   updatedAt?: Prisma.DateTimeNullableFilter<"Character"> | Date | string | null
@@ -494,6 +504,7 @@ export type CharacterOrderByWithAggregationInput = {
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
   creatorVisible?: Prisma.SortOrder
+  quizAiAllowed?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -531,6 +542,7 @@ export type CharacterScalarWhereWithAggregatesInput = {
   charPublicMode?: Prisma.IntWithAggregatesFilter<"Character"> | number
   aiUsed?: Prisma.IntWithAggregatesFilter<"Character"> | number
   creatorVisible?: Prisma.IntWithAggregatesFilter<"Character"> | number
+  quizAiAllowed?: Prisma.BoolWithAggregatesFilter<"Character"> | boolean
   charPublicLink?: Prisma.BytesWithAggregatesFilter<"Character"> | runtime.Bytes
   charUploaderId?: Prisma.StringWithAggregatesFilter<"Character"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Character"> | Date | string
@@ -560,6 +572,7 @@ export type CharacterCreateInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -593,6 +606,7 @@ export type CharacterUncheckedCreateInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -626,6 +640,7 @@ export type CharacterUpdateInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -659,6 +674,7 @@ export type CharacterUncheckedUpdateInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -692,6 +708,7 @@ export type CharacterCreateManyInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -721,6 +738,7 @@ export type CharacterUpdateManyMutationInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -749,6 +767,7 @@ export type CharacterUncheckedUpdateManyInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -794,6 +813,7 @@ export type CharacterCountOrderByAggregateInput = {
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
   creatorVisible?: Prisma.SortOrder
+  quizAiAllowed?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -829,6 +849,7 @@ export type CharacterMaxOrderByAggregateInput = {
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
   creatorVisible?: Prisma.SortOrder
+  quizAiAllowed?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -857,6 +878,7 @@ export type CharacterMinOrderByAggregateInput = {
   charPublicMode?: Prisma.SortOrder
   aiUsed?: Prisma.SortOrder
   creatorVisible?: Prisma.SortOrder
+  quizAiAllowed?: Prisma.SortOrder
   charPublicLink?: Prisma.SortOrder
   charUploaderId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -1000,6 +1022,7 @@ export type CharacterCreateWithoutUserInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1032,6 +1055,7 @@ export type CharacterUncheckedCreateWithoutUserInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1093,6 +1117,7 @@ export type CharacterScalarWhereInput = {
   charPublicMode?: Prisma.IntFilter<"Character"> | number
   aiUsed?: Prisma.IntFilter<"Character"> | number
   creatorVisible?: Prisma.IntFilter<"Character"> | number
+  quizAiAllowed?: Prisma.BoolFilter<"Character"> | boolean
   charPublicLink?: Prisma.BytesFilter<"Character"> | runtime.Bytes
   charUploaderId?: Prisma.StringFilter<"Character"> | string
   createdAt?: Prisma.DateTimeFilter<"Character"> | Date | string
@@ -1122,6 +1147,7 @@ export type CharacterCreateWithoutCharacterLikesInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1154,6 +1180,7 @@ export type CharacterUncheckedCreateWithoutCharacterLikesInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -1202,6 +1229,7 @@ export type CharacterUpdateWithoutCharacterLikesInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1234,6 +1262,7 @@ export type CharacterUncheckedUpdateWithoutCharacterLikesInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1266,6 +1295,7 @@ export type CharacterCreateWithoutCharacterCommentsInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1298,6 +1328,7 @@ export type CharacterUncheckedCreateWithoutCharacterCommentsInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -1346,6 +1377,7 @@ export type CharacterUpdateWithoutCharacterCommentsInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1378,6 +1410,7 @@ export type CharacterUncheckedUpdateWithoutCharacterCommentsInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1410,6 +1443,7 @@ export type CharacterCreateWithoutQuizGamesInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1442,6 +1476,7 @@ export type CharacterUncheckedCreateWithoutQuizGamesInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -1490,6 +1525,7 @@ export type CharacterUpdateWithoutQuizGamesInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1522,6 +1558,7 @@ export type CharacterUncheckedUpdateWithoutQuizGamesInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1554,6 +1591,7 @@ export type CharacterCreateWithoutQuizAnalysisInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1586,6 +1624,7 @@ export type CharacterUncheckedCreateWithoutQuizAnalysisInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   charUploaderId: string
   createdAt?: Date | string
@@ -1634,6 +1673,7 @@ export type CharacterUpdateWithoutQuizAnalysisInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1666,6 +1706,7 @@ export type CharacterUncheckedUpdateWithoutQuizAnalysisInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   charUploaderId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1698,6 +1739,7 @@ export type CharacterCreateManyUserInput = {
   charPublicMode: number
   aiUsed: number
   creatorVisible?: number
+  quizAiAllowed?: boolean
   charPublicLink: runtime.Bytes
   createdAt?: Date | string
   updatedAt?: Date | string | null
@@ -1726,6 +1768,7 @@ export type CharacterUpdateWithoutUserInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1758,6 +1801,7 @@ export type CharacterUncheckedUpdateWithoutUserInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1790,6 +1834,7 @@ export type CharacterUncheckedUpdateManyWithoutUserInput = {
   charPublicMode?: Prisma.IntFieldUpdateOperationsInput | number
   aiUsed?: Prisma.IntFieldUpdateOperationsInput | number
   creatorVisible?: Prisma.IntFieldUpdateOperationsInput | number
+  quizAiAllowed?: Prisma.BoolFieldUpdateOperationsInput | boolean
   charPublicLink?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1867,6 +1912,7 @@ export type CharacterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   charPublicMode?: boolean
   aiUsed?: boolean
   creatorVisible?: boolean
+  quizAiAllowed?: boolean
   charPublicLink?: boolean
   charUploaderId?: boolean
   createdAt?: boolean
@@ -1904,13 +1950,14 @@ export type CharacterSelectScalar = {
   charPublicMode?: boolean
   aiUsed?: boolean
   creatorVisible?: boolean
+  quizAiAllowed?: boolean
   charPublicLink?: boolean
   charUploaderId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CharacterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"charId" | "charName" | "charImage" | "charProfileLayout" | "charImageFrame" | "charMessage" | "charKind" | "charColor" | "charMusic" | "charLike" | "charHate" | "charMbti" | "charBirthplace" | "charAge" | "charBirthday" | "charHeight" | "charPersonality" | "charTmi" | "charArtist" | "charPublicMode" | "aiUsed" | "creatorVisible" | "charPublicLink" | "charUploaderId" | "createdAt" | "updatedAt", ExtArgs["result"]["character"]>
+export type CharacterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"charId" | "charName" | "charImage" | "charProfileLayout" | "charImageFrame" | "charMessage" | "charKind" | "charColor" | "charMusic" | "charLike" | "charHate" | "charMbti" | "charBirthplace" | "charAge" | "charBirthday" | "charHeight" | "charPersonality" | "charTmi" | "charArtist" | "charPublicMode" | "aiUsed" | "creatorVisible" | "quizAiAllowed" | "charPublicLink" | "charUploaderId" | "createdAt" | "updatedAt", ExtArgs["result"]["character"]>
 export type CharacterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   characterLikes?: boolean | Prisma.Character$characterLikesArgs<ExtArgs>
@@ -1955,6 +2002,10 @@ export type $CharacterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
      * 프로필 제작자 이름 공개 여부(1 공개, 0 비공개). 이 컬럼이 생기기 전에 만든 프로필은 묻지 않고 공개하지 않도록 기본값을 0으로 둔다.
      */
     creatorVisible: number
+    /**
+     * OC Quiz(스무고개 사이트)의 AI에 이 프로필을 써도 되는지. 이 컬럼이 생기기 전에 만든 프로필은 묻지 않고 쓰지 않도록 기본값을 false로 둔다. 비공개 프로필은 항상 false다.
+     */
+    quizAiAllowed: boolean
     charPublicLink: runtime.Bytes
     charUploaderId: string
     createdAt: Date
@@ -2355,6 +2406,7 @@ export interface CharacterFieldRefs {
   readonly charPublicMode: Prisma.FieldRef<"Character", 'Int'>
   readonly aiUsed: Prisma.FieldRef<"Character", 'Int'>
   readonly creatorVisible: Prisma.FieldRef<"Character", 'Int'>
+  readonly quizAiAllowed: Prisma.FieldRef<"Character", 'Boolean'>
   readonly charPublicLink: Prisma.FieldRef<"Character", 'Bytes'>
   readonly charUploaderId: Prisma.FieldRef<"Character", 'String'>
   readonly createdAt: Prisma.FieldRef<"Character", 'DateTime'>

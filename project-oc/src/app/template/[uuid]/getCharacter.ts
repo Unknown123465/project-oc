@@ -156,6 +156,7 @@ function cachedCharacterRow(uuid: string) {
 					charArtist: true,
 					aiUsed: true,
 					creatorVisible: true,
+					quizAiAllowed: true,
 					charPublicMode: true,
 					charUploaderId: true,
 					user: {
@@ -391,6 +392,7 @@ export const getCharacterAsRows = cache(async (uuid: string): Promise<GetCharact
 			charArtist: character.charArtist,
 			aiUsed: character.aiUsed,
 			creatorVisible: character.creatorVisible,
+			quizAiAllowed: character.quizAiAllowed,
 			charPublicMode: character.charPublicMode,
 		},
 	};

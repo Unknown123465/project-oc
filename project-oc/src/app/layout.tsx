@@ -6,6 +6,7 @@ import localFont from "next/font/local";
 import {InlineScript} from "@/components/InlineScript";
 import Header from "@/components/layout/header/Header";
 import Footer from "@/components/layout/footer/Footer";
+import NoticeAlert from "./_components/NoticeAlert";
 import {SessionProvider} from "next-auth/react";
 
 const pretendard = localFont({
@@ -48,6 +49,7 @@ export default async function RootLayout({children}: LayoutProps<"/">) {
 			<body>
 				<SessionProvider>
 					<Header />
+					<NoticeAlert />
 					{children}
 					<Footer />
 				</SessionProvider>

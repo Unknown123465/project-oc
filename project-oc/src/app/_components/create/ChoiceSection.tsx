@@ -21,13 +21,17 @@ interface ChoiceSectionProps {
 	warning?: string;
 	/** 고르기 전에 알아야 할 안내. 링크를 넣을 수 있게 문자열로 좁히지 않는다. */
 	help?: ReactNode;
-	name: "aiUsed" | "publicMode" | "creatorVisible";
+	name: "aiUsed" | "publicMode" | "creatorVisible" | "quizAiAllowed";
 	choices: Choice[];
+	/** 고를 수 없게 막고 회색으로 보여 준다. 폼에 들어 있는 값은 그대로 남는다. */
+	disabled?: boolean;
+	/** 사용자가 선택지를 고를 때마다 고른 값을 받는다. */
+	onValueChange?: (value: string) => void;
 	register: UseFormRegister<CreateCharFormInputType>;
 	errors: FieldErrors<CreateCharFormInputType>;
 }
 
-export default function ChoiceSection({headingId, heading, required, warning, help, name, choices, register, errors}: ChoiceSectionProps) {
+export default function ChoiceSection({headingId, heading, required, warning, help, name, choices, disabled, onValueChange, register, errors}: ChoiceSectionProps) {
 	const warningId: string = `${headingId}-warning`;
 	const helpId: string = `${headingId}-help`;
 	const errorId: string = `${headingId}-error`;
@@ -62,7 +66,14 @@ export default function ChoiceSection({headingId, heading, required, warning, he
 				aria-describedby={describedBy(warning && warningId, help ? helpId : undefined, errors[name] && errorId)}>
 				{choices.map((choice) => (
 					<label className={styles.choice_card} key={choice.value}>
-						<input type="radio" value={choice.value} defaultChecked={choice.defaultChecked} {...register(name)} />
+						{/* disabled를 register에 넘기면 react-hook-form이 값을 undefined로 바꿔 검증에 걸리므로 input에 직접 준다. */}
+						<input
+							type="radio"
+							value={choice.value}
+							defaultChecked={choice.defaultChecked}
+							{...register(name, {onChange: (event) => onValueChange?.(event.target.value)})}
+							disabled={disabled}
+						/>
 
 						<span>
 							<b>{choice.title}</b>

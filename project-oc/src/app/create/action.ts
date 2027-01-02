@@ -5,7 +5,7 @@ import {createCharServerForm, editCharServerForm, EditCharServerFormType, MAX_TE
 import db from "@/prisma/client";
 import {uuidToBin} from "@/prisma/uuid";
 import {v7 as uuidv7} from "uuid";
-import {charImageBucket, charImageKey, charImageTempKey, copyCharImage, headCharImage, removeCharImage} from "./r2";
+import {charImageBucket, charImageKey, charImageTempKey, copyCharImage, headCharImage, PUBLIC_MODE_PRIVATE, removeCharImage} from "./r2";
 import {IMAGE_MAX_FILE_SIZE, IMAGE_UPLOAD_TYPE} from "./imageEditor";
 import {updateTag} from "next/cache";
 import {characterTag} from "../template/[uuid]/getCharacter";
@@ -37,8 +37,14 @@ interface UpdateCharFailureResult {
 
 type UpdateCharResult = UpdateCharSuccessResult | UpdateCharFailureResult;
 
+/* 비공개 프로필은 어떤 값을 보내도 스무고개 AI에 쓰지 않는다. */
+function isQuizAiAllowed({publicMode, quizAiAllowed}: Pick<CreateCharServerFormType, "publicMode" | "quizAiAllowed">): boolean {
+	return quizAiAllowed === "1" && parseInt(publicMode, 10) !== PUBLIC_MODE_PRIVATE;
+}
+
 async function updateChar(data: EditCharServerFormType, charImageName: string | null, userId: string, binUuid: ReturnType<typeof uuidToBin>): Promise<UpdateCharResult> {
 	const charTmi: string[] = data.charTmi.split("\n").filter((tmi) => tmi.trim());
+	const quizAiAllowed: boolean = isQuizAiAllowed(data);
 
 	const result: UpdateCharResult = await db.$transaction(async (t) => {
 		const originData = await t.character.findUnique({
@@ -88,12 +94,22 @@ async function updateChar(data: EditCharServerFormType, charImageName: string | 
 				charPublicMode: parseInt(data.publicMode, 10),
 				aiUsed: parseInt(data.aiUsed, 10),
 				creatorVisible: parseInt(data.creatorVisible, 10),
+				quizAiAllowed,
 			},
 			where: {
 				charPublicLink: binUuid,
 				charUploaderId: userId,
 			},
 		});
+
+		/* 허용을 거두면 OC Quiz의 AI가 이미지를 보고 써 둔 외형 설명도 지운다. 개인정보 처리방침 제2조에 적은 내용이다. */
+		if (!quizAiAllowed) {
+			await t.quizAnalysis.deleteMany({
+				where: {
+					charPublicLink: binUuid,
+				},
+			});
+		}
 
 		return {
 			success: true,
@@ -225,6 +241,7 @@ export async function createCharAction(data: CreateCharServerFormType): Promise<
 				charPublicMode: parseInt(check.data.publicMode, 10),
 				aiUsed: parseInt(check.data.aiUsed, 10),
 				creatorVisible: parseInt(check.data.creatorVisible, 10),
+				quizAiAllowed: isQuizAiAllowed(check.data),
 				charPublicLink: uuidToBin(publicLink),
 				charUploaderId: user.id,
 			},

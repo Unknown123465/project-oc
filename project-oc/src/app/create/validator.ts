@@ -125,6 +125,7 @@ export const createCharForm = z.object({
 	aiUsed: z.enum(["", "0", "1"], "AI 사용 여부를 선택해 주세요.").refine((data) => data === "0" || data === "1", "AI 사용 여부를 선택해 주세요."),
 	publicMode: z.enum(["0", "1", "2"], "공개 여부를 선택해 주세요."),
 	creatorVisible: z.enum(["0", "1"], "프로필 제작자 이름 공개 여부를 선택해 주세요."),
+	quizAiAllowed: z.enum(["", "0", "1"], "스무고개 AI 사용 여부를 선택해 주세요.").refine((data) => data === "0" || data === "1", "스무고개 AI 사용 여부를 선택해 주세요."),
 });
 
 export type CreateCharFormType = z.infer<typeof createCharForm>;

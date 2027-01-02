@@ -58,4 +58,19 @@
 		border-color: var(--personal-dark);
 		background-color: var(--personal-bright);
 	}
+
+	&:has(input:disabled) {
+		background-color: var(--card-dark-2);
+		border-color: var(--card-dark-line);
+		cursor: not-allowed;
+
+		& b {
+			color: var(--input-disabled);
+		}
+	}
+
+	&:has(input:disabled:checked) {
+		background-color: var(--card-dark-3);
+		border-color: var(--line-color-2);
+	}
 }

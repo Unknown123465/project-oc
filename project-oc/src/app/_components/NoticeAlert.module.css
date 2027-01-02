@@ -1,0 +1,129 @@
+/* 프로필 만들기의 선택지(ChoiceSection.module.css)를 골랐을 때와 같은 색과 글자를 쓴다. */
+.notice {
+	margin: 12px auto;
+	padding: 14px 16px;
+	background-color: var(--personal-bright);
+	border: 1px solid var(--personal-dark);
+	border-radius: var(--radius-2);
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	& .top .close_group :where(.close_3_day, .close),
+	& .content .close {
+		flex: 0 0 auto;
+		color: var(--muted);
+		font-family: inherit;
+		font-size: 14px;
+		background-color: transparent;
+		border: 0;
+		border-radius: var(--radius-1);
+		cursor: pointer;
+
+		&:hover {
+			color: var(--title-text);
+		}
+	}
+
+	& :is(.top, .content) .close_group {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+
+		& .close_3_day {
+			padding: 0 5px 5px;
+		}
+
+		& .close {
+			padding: 0 0 5px 5px;
+		}
+	}
+
+	& .top {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+
+		& .close_3_day {
+			font-size: 0.78em;
+	
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+		
+		& .head {
+			color: var(--title-text);
+			font-size: 14.5px;
+			font-weight: 700;
+			word-break: keep-all;
+		}
+	}
+	
+	& .content {
+		width: 100%;
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+		word-break: keep-all;
+		text-wrap: balance;
+
+		& .text {
+			flex: 1;
+			min-width: 0;
+
+			& a {
+				color: inherit;
+				font-weight: 600;
+				text-decoration: underline;
+			}
+
+			& .body {
+				margin: 2px 0 0;
+				color: var(--muted);
+				font-size: 12.5px;
+				line-height: 1.6;
+			}
+
+			& p {
+				margin: 0;
+			}
+
+			& :is(ul, ol) {
+				margin: 0;
+				padding: 0 0 0 18px;
+			}
+		}
+
+		& .close {
+			width: 32px;
+			height: 32px;
+			margin: -6px -8px 0 0;
+		}
+	}
+}
+
+/* 콘텐츠(너비 100% - 40px, 최대 1200px)보다 양쪽을 20px씩 좁힌다. */
+@media (width >= 876px) {
+	.notice {
+		width: calc(100% - 80px);
+		max-width: 1160px;
+	}
+}
+
+@media (768px <= width < 876px) {
+	.notice {
+		width: calc(100% - 40px);
+	}
+}
+
+@media (width < 768px) {
+	.notice {
+		width: calc(100% - 28px);
+
+		& .top {
+			flex-direction: column-reverse;
+		}
+	}
+}
