@@ -10,5 +10,5 @@ export default async function NoticeAlert() {
 
 	const notice = await getNotice(closedId);
 
-	return notice && <NoticeBox key={notice.id} {...notice} />;
+	return notice ? <NoticeBox key={notice.id} {...notice} /> : null;
 }

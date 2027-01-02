@@ -15,8 +15,10 @@ interface NoticeBoxProps {
 export default function NoticeBox({id, head, body}: NoticeBoxProps) {
 	const [closed, setClosed] = useState<boolean>(false);
 
-	const close = () => {
-		document.cookie = toNoticeClosedCookie(id);
+	const close = (setCookie: boolean) => {
+		if (setCookie) {
+			document.cookie = toNoticeClosedCookie(id);
+		}
 
 		setClosed(true);
 	};
@@ -27,15 +29,23 @@ export default function NoticeBox({id, head, body}: NoticeBoxProps) {
 
 	return (
 		<aside className={styles.notice} aria-label="공지">
-			<div className={styles.text}>
+			<div className={styles.top}>
 				<div className={styles.head} dangerouslySetInnerHTML={{__html: head}} />
 
-				{body && <div className={styles.body} dangerouslySetInnerHTML={{__html: body}} />}
+				<div className={styles.close_group}>
+					<span className={styles.close_3_day} onClick={() => close(true)}>
+						3일 동안 보지 않기
+					</span>
+
+					<button type="button" className={styles.close} aria-label="공지 3일 동안 닫기" onClick={() => close(false)}>
+						<i className="bi bi-x-lg" aria-hidden="true"></i>
+					</button>
+				</div>
 			</div>
 
-			<button type="button" className={styles.close} aria-label="공지 3일 동안 닫기" onClick={close}>
-				<i className="bi bi-x-lg" aria-hidden="true"></i>
-			</button>
+			<div className={styles.content}>
+				<div className={styles.text}>{body && <div className={styles.body} dangerouslySetInnerHTML={{__html: body}} />}</div>
+			</div>
 		</aside>
 	);
 }

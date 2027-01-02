@@ -6,7 +6,7 @@ vi.mock("@/app/create/globalConfig", () => mocks);
 /* 캐시는 Next 안에서만 동작하므로 함수를 그대로 부르게 한다. */
 vi.mock("next/cache", () => ({unstable_cache: (fn: unknown) => fn}));
 
-import {getNotice, isNoticeOpen, noticeAlertSchema, sanitizeNoticeHtml} from "./noticeAlert";
+import {getNotice, isNoticeOpen, noticeAlertSchema, sanitizeNoticeHTML} from "./noticeAlert";
 import {toNoticeClosedCookie} from "./noticeCookie";
 
 const NOTICE = {id: "policy", head: "제목", active: true};
@@ -15,7 +15,9 @@ const at = (korean: string): number => Date.parse(`${korean}+09:00`);
 
 beforeEach(() => {
 	mocks.getNoticeAlertValue.mockReset().mockResolvedValue(NOTICE);
-	vi.spyOn(console, "warn").mockReset().mockImplementation(() => {});
+	vi.spyOn(console, "warn")
+		.mockReset()
+		.mockImplementation(() => {});
 });
 
 describe("공지 기간(한국 시간)", () => {
@@ -50,11 +52,14 @@ describe("HTML 정화", () => {
 		const head = "1월 9일부터 <strong>처리방침</strong>이 바뀌어요.";
 		const body = '<a href="/privacy">처리방침</a><br><a href="https://example.com" target="_blank" rel="noopener">밖</a>';
 
-		await expect(sanitizeNoticeHtml(head, body)).resolves.toEqual({head, body});
+		await expect(sanitizeNoticeHTML(head, body)).resolves.toEqual({head, body});
 	});
 
 	it("스크립트, 이벤트 속성, javascript 주소는 지운다", async () => {
-		const result = await sanitizeNoticeHtml('<b onclick="alert(1)">제목</b><script>alert(1)</script>', '<a href="javascript:alert(1)">링크</a><img src="x" onerror="alert(1)"><iframe src="https://example.com"></iframe>');
+		const result = await sanitizeNoticeHTML(
+			'<b onclick="alert(1)">제목</b><script>alert(1)</script>',
+			'<a href="javascript:alert(1)">링크</a><img src="x" onerror="alert(1)"><iframe src="https://example.com"></iframe>'
+		);
 
 		expect(result).toEqual({head: "<b>제목</b>", body: "<a>링크</a>"});
 	});

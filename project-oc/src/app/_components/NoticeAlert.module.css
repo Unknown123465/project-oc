@@ -1,58 +1,18 @@
 /* 프로필 만들기의 선택지(ChoiceSection.module.css)를 골랐을 때와 같은 색과 글자를 쓴다. */
 .notice {
-	display: flex;
-	align-items: flex-start;
-	gap: 8px;
-	flex-shrink: 0;
 	margin: 12px auto;
 	padding: 14px 16px;
 	background-color: var(--personal-bright);
 	border: 1px solid var(--personal-dark);
 	border-radius: var(--radius-2);
-	word-break: keep-all;
-	overflow-wrap: anywhere;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 
-	& .text {
-		flex: 1;
-		min-width: 0;
-
-		& a {
-			color: inherit;
-			font-weight: 600;
-			text-decoration: underline;
-		}
-
-		& .head {
-			color: var(--title-text);
-			font-size: 14.5px;
-			font-weight: 700;
-		}
-
-		& .body {
-			margin: 2px 0 0;
-			color: var(--muted);
-			font-size: 12.5px;
-			line-height: 1.6;
-		}
-
-		& p {
-			margin: 0;
-		}
-
-		& :is(ul, ol) {
-			margin: 0;
-			padding: 0 0 0 18px;
-		}
-	}
-
-	& .close {
-		width: 32px;
-		height: 32px;
+	& .top .close_group :where(.close_3_day, .close),
+	& .content .close {
 		flex: 0 0 auto;
-		display: inline-flex;
-		justify-content: center;
-		align-items: center;
-		margin: -6px -8px 0 0;
 		color: var(--muted);
 		font-size: 14px;
 		background-color: transparent;
@@ -62,6 +22,83 @@
 
 		&:hover {
 			color: var(--title-text);
+		}
+	}
+
+	& :is(.top, .content) .close_group {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+
+		& .close_3_day {
+			padding: 0 5px 5px;
+		}
+
+		& .close {
+			padding: 0 0 5px 5px;
+		}
+	}
+
+	& .top {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+
+		& .close_3_day {
+			font-size: 0.78em;
+	
+			&:hover {
+				text-decoration: underline;
+			}
+		}
+		
+		& .head {
+			color: var(--title-text);
+			font-size: 14.5px;
+			font-weight: 700;
+			word-break: keep-all;
+		}
+	}
+	
+	& .content {
+		width: 100%;
+		display: flex;
+		align-items: flex-start;
+		gap: 8px;
+		word-break: keep-all;
+		text-wrap: balance;
+
+		& .text {
+			flex: 1;
+			min-width: 0;
+
+			& a {
+				color: inherit;
+				font-weight: 600;
+				text-decoration: underline;
+			}
+
+			& .body {
+				margin: 2px 0 0;
+				color: var(--muted);
+				font-size: 12.5px;
+				line-height: 1.6;
+			}
+
+			& p {
+				margin: 0;
+			}
+
+			& :is(ul, ol) {
+				margin: 0;
+				padding: 0 0 0 18px;
+			}
+		}
+
+		& .close {
+			width: 32px;
+			height: 32px;
+			margin: -6px -8px 0 0;
 		}
 	}
 }
@@ -83,5 +120,9 @@
 @media (width < 768px) {
 	.notice {
 		width: calc(100% - 28px);
+
+		& .top {
+			flex-direction: column-reverse;
+		}
 	}
 }
