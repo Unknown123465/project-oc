@@ -33,11 +33,11 @@ export default function NoticeBox({id, head, body}: NoticeBoxProps) {
 				<div className={styles.head} dangerouslySetInnerHTML={{__html: head}} />
 
 				<div className={styles.close_group}>
-					<span className={styles.close_3_day} onClick={() => close(true)}>
+					<button type="button" className={styles.close_3_day} onClick={() => close(true)}>
 						3일 동안 보지 않기
-					</span>
+					</button>
 
-					<button type="button" className={styles.close} aria-label="공지 3일 동안 닫기" onClick={() => close(false)}>
+					<button type="button" className={styles.close} aria-label="공지 닫기" onClick={() => close(false)}>
 						<i className="bi bi-x-lg" aria-hidden="true"></i>
 					</button>
 				</div>
