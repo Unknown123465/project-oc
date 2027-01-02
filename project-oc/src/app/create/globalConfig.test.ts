@@ -78,6 +78,44 @@ describe("AI_DRAFT_ENABLED 판정", () => {
 	});
 });
 
+describe("NOTICE_ALERT 읽기", () => {
+	async function loadGetNoticeAlertValue() {
+		vi.resetModules();
+
+		const {getNoticeAlertValue} = await import("./globalConfig");
+
+		return getNoticeAlertValue;
+	}
+
+	it("값을 그대로 돌려주고, 항목이 없으면 null", async () => {
+		const getNoticeAlertValue = await loadGetNoticeAlertValue();
+
+		mocks.get.mockResolvedValueOnce({id: "policy"});
+		await expect(getNoticeAlertValue()).resolves.toEqual({id: "policy"});
+
+		mocks.get.mockResolvedValueOnce(undefined);
+		await expect(getNoticeAlertValue()).resolves.toBeNull();
+	});
+
+	/* 공지는 최상위 레이아웃에서 읽으므로 끝없이 기다리면 모든 페이지가 멈춘다. */
+	it("저장소가 응답하지 않으면 1초 뒤에 던진다", async () => {
+		const getNoticeAlertValue = await loadGetNoticeAlertValue();
+
+		vi.useFakeTimers();
+
+		try {
+			mocks.get.mockReturnValue(new Promise(() => {}));
+
+			const result = expect(getNoticeAlertValue()).rejects.toThrow("1000ms");
+
+			await vi.advanceTimersByTimeAsync(1000);
+			await result;
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+});
+
 describe("연결 문자열이 없을 때", () => {
 	/* CI와 로컬 첫 실행이 이 상태다. 클라이언트 생성이 실패해도 모듈 로드가 죽지 않고,
 	   읽기를 시도조차 하지 않은 채 켜진 것으로 본다. */

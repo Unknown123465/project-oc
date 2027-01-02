@@ -62,7 +62,8 @@ function sanitizeHTML(purify: DOMPurify, html: string): string {
 	return purify.sanitize(html, {ALLOWED_TAGS, ALLOWED_ATTR});
 }
 
-/** 허용한 태그와 속성만 남긴다. DOMPurify는 DOM이 있어야 해서 서버에서는 jsdom을 쓴다. */
+/** 허용한 태그와 속성만 남긴다. DOMPurify는 DOM이 있어야 해서 서버에서는 jsdom을 쓴다.
+ *  Vercel은 ES 모듈을 require()로 부르는 것을 막아 두는데, jsdom 31은 그 방식을 써서 26.1.0에 고정했다. */
 export async function sanitizeNoticeHTML(head: string, body: string): Promise<NoticeHTMLData> {
 	/* jsdom은 처음 불러올 때 1초 가까이 걸려서 캐시에 없을 때만 불러온다. */
 	const [{default: createDOMPurify}, {JSDOM}] = await Promise.all([import("dompurify"), import("jsdom")]);

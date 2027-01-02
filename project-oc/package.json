@@ -33,7 +33,7 @@
 		"dompurify": "^3.5.3",
 		"dotenv": "^17.4.2",
 		"html-to-image": "^1.11.13",
-		"jsdom": "^31.3.0",
+		"jsdom": "26.1.0",
 		"next": "^16.4.5",
 		"next-auth": "^5.0.0-beta.32",
 		"nodemailer": "^8.0.11",
@@ -44,7 +44,7 @@
 		"zod": "^4.4.3"
 	},
 	"devDependencies": {
-		"@types/jsdom": "^30.0.0",
+		"@types/jsdom": "^21.1.7",
 		"@types/node": "^22.20.1",
 		"@types/nodemailer": "^8.0.2",
 		"@types/react": "^19",
