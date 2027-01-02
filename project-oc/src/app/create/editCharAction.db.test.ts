@@ -185,6 +185,7 @@ function genEditInput(uuid: string, overrides: Partial<EditCharServerFormType> =
 		aiUsed: "0",
 		publicMode: String(PUBLIC_MODE_PUBLIC) as EditCharServerFormType["publicMode"],
 		creatorVisible: "1",
+		quizAiAllowed: "0",
 		...overrides,
 	};
 }
@@ -208,6 +209,12 @@ async function readCharacter(uuid: string) {
 			charArtist: true,
 			aiUsed: true,
 			creatorVisible: true,
+			quizAiAllowed: true,
+			quizAnalysis: {
+				select: {
+					appearance: true,
+				},
+			},
 		},
 	});
 }
@@ -259,6 +266,7 @@ afterEach(async () => {
 			charArtist: defaults.charArtist || null,
 			aiUsed: parseInt(defaults.aiUsed, 10),
 			creatorVisible: parseInt(defaults.creatorVisible, 10),
+			quizAiAllowed: false,
 		},
 	});
 
@@ -491,6 +499,70 @@ describe("그린 이와 제작자 이름 공개 여부", () => {
 
 		await expectRedirect(editCharAction(genEditInput(uuid, {creatorVisible: "1"}), profileURL(uuid)), profileURL(uuid));
 		expect((await readCharacter(uuid))?.creatorVisible).toBe(1);
+	});
+});
+
+describe("스무고개 AI 사용 여부", () => {
+	/** OC Quiz가 이미지를 분석해 둔 상태로 만든다. */
+	async function createAnalyzed(): Promise<string> {
+		const {uuid, charImage} = await createCharacter();
+
+		await db.character.update({where: {charPublicLink: uuidToBin(uuid)}, data: {quizAiAllowed: true}});
+		await db.quizAnalysis.create({data: {charPublicLink: uuidToBin(uuid), appearance: "은발", charImage}});
+
+		return uuid;
+	}
+
+	it("값을 넣지 않고 만든 행은 허용하지 않은 상태여야 한다", async () => {
+		const {uuid} = await createCharacter();
+
+		expect((await readCharacter(uuid))?.quizAiAllowed).toBe(false);
+	});
+
+	it.each([PUBLIC_MODE_PUBLIC, 1])("공개 범위가 %i일 때 허용하면 저장되고, 분석 결과는 남아야 한다", async (publicMode) => {
+		const uuid: string = await createAnalyzed();
+
+		loginAs(fixture.ownerId);
+
+		await expectRedirect(
+			editCharAction(genEditInput(uuid, {quizAiAllowed: "1", publicMode: String(publicMode) as EditCharServerFormType["publicMode"]}), profileURL(uuid)),
+			profileURL(uuid)
+		);
+
+		const character = await readCharacter(uuid);
+
+		expect(character?.quizAiAllowed).toBe(true);
+		expect(character?.quizAnalysis?.appearance).toBe("은발");
+	});
+
+	it("허용 안 함으로 바꾸면 분석 결과도 지워져야 한다", async () => {
+		const uuid: string = await createAnalyzed();
+
+		loginAs(fixture.ownerId);
+
+		await expectRedirect(editCharAction(genEditInput(uuid, {quizAiAllowed: "0"}), profileURL(uuid)), profileURL(uuid));
+
+		const character = await readCharacter(uuid);
+
+		expect(character?.quizAiAllowed).toBe(false);
+		expect(character?.quizAnalysis).toBeNull();
+	});
+
+	it("비공개로 바꾸면서 허용을 보내도 허용 안 함으로 저장되고 분석 결과가 지워져야 한다", async () => {
+		const uuid: string = await createAnalyzed();
+
+		loginAs(fixture.ownerId);
+
+		await expectRedirect(
+			editCharAction(genEditInput(uuid, {quizAiAllowed: "1", publicMode: String(PUBLIC_MODE_PRIVATE) as EditCharServerFormType["publicMode"]}), profileURL(uuid)),
+			profileURL(uuid)
+		);
+
+		const character = await readCharacter(uuid);
+
+		expect(character?.charPublicMode).toBe(PUBLIC_MODE_PRIVATE);
+		expect(character?.quizAiAllowed).toBe(false);
+		expect(character?.quizAnalysis).toBeNull();
 	});
 });
 

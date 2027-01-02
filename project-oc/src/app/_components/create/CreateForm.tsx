@@ -8,7 +8,16 @@ import ColorSection from "./ColorSection";
 import ArtistSection from "./ArtistSection";
 import ChoiceSection from "./ChoiceSection";
 import {SubmitButton, LinkButton} from "@/components/ui/button";
-import type {Control, FieldErrors, UseFormHandleSubmit, UseFormRegister, UseFormSetError, UseFormSetValue, UseFormSetValues} from "react-hook-form";
+import {
+	useWatch,
+	type Control,
+	type FieldErrors,
+	type UseFormHandleSubmit,
+	type UseFormRegister,
+	type UseFormSetError,
+	type UseFormSetValue,
+	type UseFormSetValues,
+} from "react-hook-form";
 import {createCharForm, editCharForm, EditCharFormType, onlyBlankRegex, type CreateCharFormInputType} from "@/app/create/validator";
 import {useId, useTransition} from "react";
 import Link from "next/link";
@@ -53,6 +62,9 @@ interface CreateFormProps {
 	backURL?: string;
 	username: string;
 	prevCharArtist?: string;
+	/** 사용자가 마지막으로 고른 스무고개 AI 사용 여부. 비공개라서 고정된 값은 들어가지 않는다. */
+	lastQuizAiAllowed: CreateCharFormInputType["quizAiAllowed"];
+	setLastQuizAiAllowed: (value: CreateCharFormInputType["quizAiAllowed"]) => void;
 }
 
 export default function CreateForm({
@@ -70,6 +82,8 @@ export default function CreateForm({
 	backURL = "/",
 	username,
 	prevCharArtist,
+	lastQuizAiAllowed,
+	setLastQuizAiAllowed,
 }: CreateFormProps) {
 	const param = useParams();
 	const query = useSearchParams();
@@ -81,6 +95,18 @@ export default function CreateForm({
 	const aiHeadingId = useId();
 	const visibilityHeadingId = useId();
 	const creatorHeadingId = useId();
+	const quizAiHeadingId = useId();
+
+	const isPrivate: boolean = useWatch({control, name: "publicMode"}) === "2";
+
+	/* 비공개로 바꾸면 스무고개 AI 사용을 "허용 안 함"으로 고정한다. 비공개에서 벗어나면 마지막으로 고른 값으로 되돌린다. */
+	const changePublicMode = (publicMode: string) => {
+		if (publicMode === "2") {
+			setValue("quizAiAllowed", "0", {shouldValidate: true});
+		} else if (isPrivate) {
+			setValue("quizAiAllowed", lastQuizAiAllowed);
+		}
+	};
 
 	const selfUserName: string[] = [
 		/* 공백을 지운 값과 비교하므로 원소도 붙여 쓴다. */
@@ -340,6 +366,7 @@ export default function CreateForm({
 					headingId={visibilityHeadingId}
 					heading="공개 여부"
 					name="publicMode"
+					onValueChange={changePublicMode}
 					register={register}
 					errors={errors}
 					choices={[
@@ -368,6 +395,26 @@ export default function CreateForm({
 					choices={[
 						{value: "1", title: "공개", description: "프로필과 카드, 카카오톡 공유에 내 사용자 이름을 표시해요."},
 						{value: "0", title: "비공개", description: "프로필과 카드, 카카오톡 공유에 내 사용자 이름을 표시하지 않아요."},
+					]}
+				/>
+
+				<ChoiceSection
+					headingId={quizAiHeadingId}
+					heading="스무고개 AI 사용 여부"
+					required
+					help={
+						isPrivate
+							? "비공개 프로필은 스무고개에 쓸 수 없어요."
+							: "스무고개 사이트 OC Quiz에서 이 캐릭터를 문제로 낼지 골라 주세요. 허용하면 프로필 글과 이미지를 Google의 AI(Gemini)에 보내요. AI 학습에는 쓰지 않아요."
+					}
+					name="quizAiAllowed"
+					onValueChange={(value) => setLastQuizAiAllowed(value === "1" ? "1" : "0")}
+					disabled={isPrivate}
+					register={register}
+					errors={errors}
+					choices={[
+						{value: "1", title: "허용", description: "AI가 이 프로필을 보고 참여자의 질문에 답해요."},
+						{value: "0", title: "허용 안 함", description: "이 프로필을 스무고개에 쓰지 않아요."},
 					]}
 				/>
 

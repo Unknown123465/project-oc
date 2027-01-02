@@ -1149,6 +1149,7 @@ export const CharacterScalarFieldEnum = {
   charPublicMode: 'charPublicMode',
   aiUsed: 'aiUsed',
   creatorVisible: 'creatorVisible',
+  quizAiAllowed: 'quizAiAllowed',
   charPublicLink: 'charPublicLink',
   charUploaderId: 'charUploaderId',
   createdAt: 'createdAt',
@@ -1203,6 +1204,7 @@ export const QuizGameScalarFieldEnum = {
   questions: 'questions',
   replies: 'replies',
   lastAnswer: 'lastAnswer',
+  hint: 'hint',
   createdAt: 'createdAt'
 } as const
 
@@ -1352,7 +1354,8 @@ export type CharacterCommentOrderByRelevanceFieldEnum = (typeof CharacterComment
 export const QuizGameOrderByRelevanceFieldEnum = {
   mode: 'mode',
   status: 'status',
-  lastAnswer: 'lastAnswer'
+  lastAnswer: 'lastAnswer',
+  hint: 'hint'
 } as const
 
 export type QuizGameOrderByRelevanceFieldEnum = (typeof QuizGameOrderByRelevanceFieldEnum)[keyof typeof QuizGameOrderByRelevanceFieldEnum]

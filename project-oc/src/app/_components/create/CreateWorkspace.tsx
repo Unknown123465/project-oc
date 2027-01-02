@@ -59,6 +59,7 @@ export default function CreateWorkspace({character, aiDraftRemaining, aiDraftEna
 			aiUsed: character?.aiUsed ?? "",
 			publicMode: character?.publicMode ?? "0",
 			creatorVisible: character?.creatorVisible ?? "1",
+			quizAiAllowed: character?.quizAiAllowed ?? "",
 		},
 		resolver: zodResolver(character ? editCharForm : createCharForm),
 		mode: "onChange",
@@ -67,6 +68,10 @@ export default function CreateWorkspace({character, aiDraftRemaining, aiDraftEna
 	const isMobile: boolean = useMediaQuery(MOBILE_QUERY);
 
 	const [mobileTab, setMobileTab] = useState<MobileTab>("create");
+
+	/* 사용자가 마지막으로 고른 스무고개 AI 사용 여부. 비공개에서 벗어날 때 이 값으로 되돌린다.
+	   CreateForm은 모바일에서 미리보기 탭을 열면 사라지므로 여기에 둔다. */
+	const [lastQuizAiAllowed, setLastQuizAiAllowed] = useState<CreateCharFormInputType["quizAiAllowed"]>(character?.quizAiAllowed ?? "");
 
 	/* 데스크톱은 탭 없이 둘 다 보여 준다. 모바일에서만 탭이 고른 쪽만 남긴다. */
 	const showForm: boolean = !isMobile || mobileTab === "create";
@@ -101,6 +106,8 @@ export default function CreateWorkspace({character, aiDraftRemaining, aiDraftEna
 						backURL={backURL}
 						username={username}
 						prevCharArtist={character?.charArtist}
+						lastQuizAiAllowed={lastQuizAiAllowed}
+						setLastQuizAiAllowed={setLastQuizAiAllowed}
 					/>
 				) : null}
 

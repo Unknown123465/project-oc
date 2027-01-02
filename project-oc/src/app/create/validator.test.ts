@@ -33,6 +33,7 @@ function serverFormFixture(override: Record<string, unknown> = {}) {
 		aiUsed: "0",
 		publicMode: "0",
 		creatorVisible: "1",
+		quizAiAllowed: "0",
 		...override,
 	};
 }
@@ -391,7 +392,7 @@ describe("필수 입력", () => {
 
 	/* "" 는 라디오/셀렉트의 미선택 상태다. 타입상 존재하는 값이라 refine이 없으면
 	   그대로 통과해 DB에 빈 값이 들어간다. */
-	it.each(["charProfileLayout", "charImageFrame", "aiUsed"] as const)("%s의 미선택 상태는 통과하지 않는다", (name) => {
+	it.each(["charProfileLayout", "charImageFrame", "aiUsed", "quizAiAllowed"] as const)("%s의 미선택 상태는 통과하지 않는다", (name) => {
 		expect(field[name].safeParse("").success).toBe(false);
 	});
 

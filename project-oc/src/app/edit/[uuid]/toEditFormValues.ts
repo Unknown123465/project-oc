@@ -54,5 +54,6 @@ export function toEditFormValues(character: GetCharacterAsRowsResult): ToEditFor
 		aiUsed: pick(AI_USED, String(character.aiUsed), ""),
 		publicMode: pick(PUBLIC_MODES, String(character.charPublicMode), "2"),
 		creatorVisible: pick(CREATOR_VISIBLES, String(character.creatorVisible), "0"),
+		quizAiAllowed: character.quizAiAllowed ? "1" : "0",
 	};
 }
